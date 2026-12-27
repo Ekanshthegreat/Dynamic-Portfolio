@@ -4,21 +4,21 @@
     "company": "Amazon Web Services",
     "jobTitle": "Software Development Engineer Intern",
     "years": "May – September 2026",
-    "description": "Built CloudFormation dependency resolution with graph traversal and intrinsic-function handling. Engineered atomic resource transfers with DynamoDB transactions, SWF orchestration, and idempotent retries."
+    "description": "Contributed to resource migration in AWS CloudFormation, an infrastructure-as-code service."
   },
   {
     "id": "visier-2026",
     "company": "Visier",
     "jobTitle": "Full-Stack Developer Intern",
     "years": "January – April 2026",
-    "description": "Optimized concurrent analytics pipelines with Scala, Akka Streams, and Futures. Batching and caching reduced API latency by more than 30%."
+    "description": "Worked on machine learning pipelines for workforce analytics."
   },
   {
     "id": "0",
     "company": "Amazon",
     "jobTitle": "Software Development Engineer Intern",
     "years": "May – September 2025",
-    "description": "Built an SPI-based payment-preference plugin architecture, reducing database calls by 15%. Improved concurrent state management with a 35% contention reduction in 500-thread JMH benchmarks."
+    "description": "Contributed to Prime Video’s payment infrastructure for recurring subscriptions."
   },
   {
     "id": "1",

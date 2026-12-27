@@ -85,6 +85,24 @@ export default function Weighting() {
         at that point exposes a dependency on the future.
       </p>
       <Replay />
+      <h2>First, check the answer key</h2>
+      <p>
+        Before comparing models, I rebuilt the target from raw prices. I wanted
+        to know how much an asset moved relative to the market over the same
+        period. The stored calculation subtracted a market move that had already
+        happened from an asset move that came later.
+      </p>
+      <p>
+        Suppose an asset gains 8 basis points while the market gains 6. Its
+        relative gain is 2. If the market had fallen 5 before the decision,
+        using that earlier return gives 13 instead. The model could learn the
+        wrong task even with perfectly timed inputs.
+      </p>
+      <p>
+        As a check, reconstructing the old calculation matched the stored target
+        within 0.00044 basis points on average. That confirmed which window the
+        pipeline had used. I aligned the two windows for all four runs.
+      </p>
       <h2>Replay the inputs, then retrain</h2>
       <p>
         For 616 historical rows across six sessions, the audit masked every bar
