@@ -23,6 +23,7 @@ require.extensions[".js"] = (module, filename) => {
   module._compile(result.code, filename);
 };
 const articlePages = {
+  "/blogs": require("../src/pages/Blogs").default,
   "/projects/stratadb": require("../src/pages/StrataDB").default,
   "/notes/backtest-weighting": require("../src/pages/Weighting").default,
   "/projects/mentral": require("../src/pages/Mentral").default,

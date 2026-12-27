@@ -211,7 +211,7 @@ const Navbar = () => {
             <StyledDrawerList key={data.id}>
               <StyledAppBarDrawerLink
                 onClick={toggleDrawer(false)}
-                href={`/#${data.name}`}
+                href={data.href || `/#${data.name}`}
               >
                 <Typography>{data.name}</Typography>
               </StyledAppBarDrawerLink>
@@ -254,7 +254,7 @@ const Navbar = () => {
             !hasAnimated ? "animate__animated animate__fadeInDown" : ""
           }
         >
-          <StyledAppBarLink href={`/#${data.name}`}>
+          <StyledAppBarLink href={data.href || `/#${data.name}`}>
             <Typography>{data.name}</Typography>
           </StyledAppBarLink>
         </div>

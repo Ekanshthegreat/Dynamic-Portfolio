@@ -4,16 +4,21 @@
     "name": "About"
   },
   {
-    "id": "research",
-    "name": "Research"
-  },
-  {
     "id": "2",
     "name": "Projects"
   },
   {
+    "id": "research",
+    "name": "Research"
+  },
+  {
     "id": "1",
     "name": "Experience"
+  },
+  {
+    "id": "blogs",
+    "name": "Blogs",
+    "href": "/blogs"
   },
   {
     "id": "3",

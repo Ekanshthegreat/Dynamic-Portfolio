@@ -11,6 +11,7 @@ import Mercury from "./pages/Mercury";
 import NodeAI from "./pages/NodeAI";
 import Mentral from "./pages/Mentral";
 import { lightTheme, darkTheme } from "./Theme";
+import Blogs from "./pages/Blogs";
 import Weighting from "./pages/Weighting";
 import StrataDB from "./pages/StrataDB";
 import pages from "./content/pages.json";
@@ -61,6 +62,14 @@ export default function App() {
             Skip to content
           </a>
           <Routes>
+            <Route
+              path="/blogs"
+              element={
+                <DetailLayout>
+                  <Blogs />
+                </DetailLayout>
+              }
+            />
             <Route
               path="/projects/stratadb"
               element={

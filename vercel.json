@@ -27,6 +27,10 @@
     {
       "source": "/projects/stratadb",
       "destination": "/projects/stratadb.html"
+    },
+    {
+      "source": "/blogs",
+      "destination": "/blogs.html"
     }
   ]
 }

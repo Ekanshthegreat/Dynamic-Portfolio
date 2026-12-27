@@ -30,8 +30,8 @@ export default function Main() {
             }}
           >
             <Hero img={avatar} />
-            <ResearchSection />
             <Projects />
+            <ResearchSection />
             <Experience />
           </div>
           <Hobbies />

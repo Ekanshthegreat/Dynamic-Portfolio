@@ -107,12 +107,22 @@ test("inference research deep link includes the report, artifact and limits", ()
   ).toBeInTheDocument();
 });
 
-test("changing the number of trades only shifts the pooled mean", () => {
+test("the homepage points to a dedicated blog index", () => {
+  render(<App />);
+  expect(screen.getByRole("link", { name: "Blogs" })).toHaveAttribute(
+    "href",
+    "/blogs",
+  );
+  expect(screen.queryByText(/backtest that knew/)).not.toBeInTheDocument();
+});
+test("future observations cannot change the past-only estimate", () => {
   window.history.replaceState({}, "", "/notes/backtest-weighting");
   render(<App />);
-  expect(screen.getByText("+4.33 bp")).toBeInTheDocument();
+  expect(screen.getByText(/Full window mean/)).toHaveTextContent(
+    "11.5 · Past only 4.0",
+  );
   fireEvent.change(screen.getByRole("slider"), { target: { value: "1" } });
-  expect(screen.getAllByText("-1.33 bp")).toHaveLength(2);
-  fireEvent.click(screen.getByRole("button", { name: "Reset example" }));
-  expect(screen.getByText("+4.33 bp")).toBeInTheDocument();
+  expect(screen.getByText(/Full window mean/)).toHaveTextContent(
+    "3.0 · Past only 4.0",
+  );
 });

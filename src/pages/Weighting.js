@@ -1,150 +1,152 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { AuditChart } from "./Blogs";
 import "./weighting.css";
 
-const fmt = (value) => (value > 0 ? "+" : "") + value.toFixed(2);
-
+function Replay() {
+  const [future, setFuture] = useState(18);
+  const bars = [3, 5, 4, future, future + 2, future + 1];
+  const average = (values) =>
+    (values.reduce((a, b) => a + b, 0) / values.length).toFixed(1);
+  return (
+    <figure>
+      <figcaption>Try changing the future · illustrative data</figcaption>
+      <svg
+        className="curve"
+        viewBox="0 0 320 114"
+        role="img"
+        aria-label="Three fixed observations followed by three adjustable observations"
+      >
+        {bars.map((v, i) => (
+          <g key={i}>
+            <rect
+              x={12 + 51 * i}
+              y={89 - v * 3}
+              width="39"
+              height={v * 3}
+              fill={i < 3 ? "#299b93" : "#ce7040"}
+            />
+            <text x={31 + 51 * i} y={85 - v * 3} textAnchor="middle">
+              {v}
+            </text>
+          </g>
+        ))}
+        <path d="M159 3V93" stroke="currentColor" strokeDasharray="3 3" />
+        <text x="42" y="108">
+          Available
+        </text>
+        <text x="212" y="108">
+          Future
+        </text>
+      </svg>
+      <label htmlFor="future">First future observation</label>
+      <input
+        id="future"
+        type="range"
+        min="1"
+        max="22"
+        value={future}
+        onChange={(e) => setFuture(Number(e.target.value))}
+      />
+      <output className="result">
+        Full window mean {average(bars)} · Past only {average(bars.slice(0, 3))}
+      </output>
+    </figure>
+  );
+}
 export default function Weighting() {
-  const [count, setCount] = useState(4);
-  const pooled = (10 * count - 6 - 8) / (count + 2);
-  const daily = (10 - 6 - 8) / 3;
   return (
     <article className="page weighting">
-      <Link className="back" to="/#Research">
-        ← Research &amp; writing
+      <Link className="back" to="/blogs">
+        ← Blogs
       </Link>
-      <p className="eyebrow">Field note · Quantitative research</p>
-      <h1>What counts as one observation?</h1>
-      <p className="byline">Ekansh Chawla · Python and NumPy</p>
+      <p className="eyebrow">Ekansh Chawla · Quantitative research</p>
+      <h1>The backtest that knew too much</h1>
       <p>
-        If I gave you six trades that averaged a gain of 4.33 basis points,
-        would you expect the average trading day to look good too?
-      </p>
-      <p>
-        Four of those trades happened on the same day. It’s the kind of question
-        I check in my private Python backtesting system. Here’s a made-up
-        dataset small enough to check by hand.
+        A model in my Python research pipeline looked convincing until I
+        replayed its inputs. One feature could see past the decision time.
+        Rebuilding it from earlier observations dropped the daily t-statistic
+        from 3.61 to 1.27.
       </p>
       <figure>
-        <figcaption>Three synthetic days · Outcomes in basis points</figcaption>
-        {[
-          [count, 10],
-          [1, -6],
-          [1, -8],
-        ].map(([n, outcome], i) => (
-          <div className="observations" key={i}>
-            <span>Day {i + 1}</span>
-            <div aria-hidden="true">
-              {Array.from({ length: n }, (_, j) => (
-                <i key={j} className={i ? "loss" : ""} />
-              ))}
-            </div>
-            <span>
-              {n} × {outcome > 0 ? "+" : ""}
-              {outcome}
-            </span>
-          </div>
-        ))}
-        <label htmlFor="observations">
-          Trades on day 1 <strong>{count}</strong>
-        </label>
-        <input
-          type="range"
-          min="1"
-          max="10"
-          id="observations"
-          value={count}
-          onChange={(event) => setCount(Number(event.target.value))}
-        />
-        <output aria-live="polite">
-          <span>
-            Equal weight per trade<strong>{fmt(pooled)} bp</strong>
-          </span>
-          <span>
-            Equal weight per day<strong>{fmt(daily)} bp</strong>
-          </span>
-        </output>
-        <button type="button" onClick={() => setCount(4)}>
-          Reset example
-        </button>
+        <figcaption>One input changed across four training runs</figcaption>
+        <AuditChart />
       </figure>
+      <h2>How a clean train/test split missed it</h2>
       <p>
-        One basis point is 0.01 percentage points. At the starting values, the
-        first calculation divides 40 − 6 − 8 by six trades. The second averages
-        each day’s mean, so it divides 10 − 6 − 8 by three days.
+        I trained on data through November 2022 and evaluated from January 2023
+        onward. That gap kept the training dates separate. But inside each test
+        day, a preprocessing step used a fixed block of observations. For an
+        early decision, the block extended into the future.
       </p>
       <p>
-        Set day 1 to a single trade. The two estimates agree. Add one more
-        identical trade and the pooled mean turns positive. We’ve observed
-        another trade, but we haven’t seen another day.
+        Here’s a smaller version using a mean. Drag the slider. The first three
+        observations stay fixed, so any change in the value passed to the model
+        at that point exposes a dependency on the future.
       </p>
-
-      <h2>Which average would I report?</h2>
+      <Replay />
+      <h2>Replay the inputs, then retrain</h2>
       <p>
-        For the outcome of a randomly selected trade, I’d use the first. For the
-        mean trade outcome on a randomly selected active day, I’d use the
-        second. Neither tells me the return on an account. That requires
-        position sizes, overlapping exposure, idle capital and costs.
+        For 616 historical rows across six sessions, the audit masked every bar
+        at or after the decision before recomputing the inputs. Of 30 columns,
+        29 agreed within 0.002 basis points. The remaining column differed by up
+        to 61.6 basis points. A basis point is one hundredth of a percentage
+        point.
       </p>
+      <pre>{`# Test each input before scoring the row
+past = bars[bars.time < decision]
+replayed = features(past)
+error = abs(stored_row - replayed)
+flagged = error > tolerance`}</pre>
       <p>
-        Weighting is only half the question. Trades on the same day can share a
-        market shock. Treating each as independent can make the uncertainty
-        around either estimate look smaller than it is.
+        That check locates a mismatch. To measure its effect, I retrained the
+        same model on the same split four times. Each run used the same
+        corrected target and evaluation procedure. The chart shows the mean
+        daily result divided by its estimated standard error.
       </p>
-
-      <h2>Keeping the day intact</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Input used</th>
+            <th>Daily t</th>
+            <th>95% bootstrap interval (bp)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            ["Original", "3.61", "+9.30 to +31.37"],
+            ["Past only", "1.27", "−3.34 to +15.52"],
+            ["Removed", "1.74", "−0.73 to +17.12"],
+            ["Prior session", "1.19", "−3.07 to +14.64"],
+          ].map((row) => (
+            <tr key={row[0]}>
+              {row.map((v) => (
+                <td key={v}>{v}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <h2>What I would trust</h2>
       <p>
-        In my private research code I use NumPy to resample trading days. For a
-        trade-weighted estimate, I can keep two numbers per day, the sum of
-        outcomes and the count. When I draw a day twice, both numbers travel
-        together. Here’s a small implementation of that idea.
-      </p>
-      <pre>
-        <code>{`import numpy as np
-
-def draw_mean(sums, counts, rng):
-    days = rng.integers(len(sums), size=len(sums))
-    return sums[days].sum() / counts[days].sum()
-
-rng = np.random.default_rng(42)
-draw_mean(np.array([40, -6, -8]),
-          np.array([4, 1, 1]), rng)`}</code>
-      </pre>
-      <p>
-        Repeated draws give a distribution of possible means. Resampling whole
-        days preserves the grouping within a day. If dependence persists across
-        days, I also check consecutive blocks. Three days are enough to show the
-        arithmetic and far too few to infer a reliable effect.
-      </p>
-
-      <h2>What I check before trusting a run</h2>
-      <p>
-        I separate market replay from statistical analysis. If I change the unit
-        I resample, I don’t want to rerun the market simulation or accidentally
-        change which observations made it into the test. I cache intermediate
-        arrays in NumPy files, then reuse the same observations across
-        comparisons. For this mean, I can reduce a whole day to two numbers.
-        That shortcut would fail for maximum drawdown, because the order of
-        losses matters.
-      </p>
-      <p>
-        I split the data chronologically and leave a gap at the boundary when
-        outcomes can overlap. A separate permutation check asks how often a
-        result of similar size appears after breaking the pairing between
-        observations and outcomes.
+        Removing the column entirely gave a higher t-statistic than repairing
+        it. That surprised me. The model could still rank candidates without the
+        input, but all three alternatives had intervals spanning zero. I retired
+        the original result as evidence for the model. This comparison alone
+        can’t establish whether the remaining effect is real.
       </p>
       <p>
-        The easiest mistake is to keep changing the analysis in response to the
-        holdout. Once I use a result to make a design choice, I count that
-        period as part of development.
+        There’s another way future data can sneak in. A filter that drops rows
+        when a later observation is missing changes who gets scored. The audit
+        held that filter fixed. My next check would rebuild the eligible set at
+        each cutoff and compare row IDs before comparing any values.
       </p>
       <p className="byline">
-        The example and code here use invented data. The underlying research and
-        its results are private.
+        The chart and table summarize one historical model audit from a private
+        backtesting project. The slider and pseudocode illustrate the test. The
+        intervals describe individual runs and do not account for model
+        selection.
       </p>
-      <Link className="back" to="/research">
-        Related paper · Fewer Rebalances, Lower Costs? →
-      </Link>
     </article>
   );
 }

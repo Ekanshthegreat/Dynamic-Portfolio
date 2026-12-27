@@ -30,13 +30,18 @@
     "image": "/previews/mentral.jpg"
   },
   "/notes/backtest-weighting": {
-    "title": "What counts as one observation?",
-    "description": "An interactive note on weighting, day-level resampling and the uncertainty in historical trading research.",
+    "title": "The backtest that knew too much",
+    "description": "A point-in-time audit of 30 model inputs and four ways to test a suspect feature.",
     "image": "/previews/weighting.jpg"
   },
   "/projects/stratadb": {
     "title": "StrataDB — Historical storage in Rust",
     "description": "Versioned keys, write-ahead logging and a historical replay check with DuckDB and Parquet.",
     "image": "/previews/stratadb.jpg"
+  },
+  "/blogs": {
+    "title": "Blogs",
+    "description": "Field notes on building and testing a quantitative research system.",
+    "image": "/previews/blogs.jpg"
   }
 }
