@@ -23,6 +23,8 @@ require.extensions[".js"] = (module, filename) => {
   module._compile(result.code, filename);
 };
 const articlePages = {
+  "/projects/stratadb": require("../src/pages/StrataDB").default,
+  "/notes/backtest-weighting": require("../src/pages/Weighting").default,
   "/projects/mentral": require("../src/pages/Mentral").default,
   "/research/state-validity": require("../src/pages/StateValidity").default,
   "/research": require("../src/pages/Research").default,
@@ -60,7 +62,14 @@ for (const [route, meta] of Object.entries(renderPages)) {
         ),
       )
     : "";
+  const image =
+    "https://dynamic-portfolio-pi.vercel.app" +
+    (meta.image || "/previews/home.jpg");
   const html = template
+    .replace(
+      /<meta property="og:image" content="[^"]*"\/?\s*>/,
+      `<meta property="og:image" content="${image}"/><meta name="twitter:image" content="${image}"/><meta property="og:image:alt" content="${escape(title)}"/>`,
+    )
     .replace(/<title>.*?<\/title>/, `<title>${escape(title)}</title>`)
     .replace(
       /<meta name="description" content="[^"]*"\/?\s*>/,

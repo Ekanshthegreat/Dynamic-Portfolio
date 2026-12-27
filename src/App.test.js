@@ -29,7 +29,7 @@ test("original portrait, sections, and new work are present", () => {
   expect(
     screen.getByRole("heading", { name: "Ekansh Chawla", level: 1 }),
   ).toBeInTheDocument();
-  expect(screen.getByAltText("Image of Ekansh Chawla")).toBeInTheDocument();
+  expect(screen.getByAltText("Ekansh Chawla")).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "About Me" })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: "Hobbies" })).toBeInTheDocument();
   expect(
@@ -75,7 +75,7 @@ test("NodeAI scope and source are accurately represented", () => {
   ).toHaveAttribute("href", "https://github.com/Ekanshthegreat/NodeAI-rework");
   expect(
     screen.getByRole("link", { name: "Open the simulator" }),
-  ).toHaveAttribute("href", "https://ekanshthegreat.github.io/NodeAI-rework/");
+  ).toHaveAttribute("href", "https://nodeai.vip/#/app");
 });
 
 test("inference research deep link includes the report, artifact and limits", () => {
@@ -105,4 +105,14 @@ test("inference research deep link includes the report, artifact and limits", ()
   expect(
     screen.getByText(/The native asynchronous controls/),
   ).toBeInTheDocument();
+});
+
+test("changing the number of trades only shifts the pooled mean", () => {
+  window.history.replaceState({}, "", "/notes/backtest-weighting");
+  render(<App />);
+  expect(screen.getByText("+4.33 bp")).toBeInTheDocument();
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "1" } });
+  expect(screen.getAllByText("-1.33 bp")).toHaveLength(2);
+  fireEvent.click(screen.getByRole("button", { name: "Reset example" }));
+  expect(screen.getByText("+4.33 bp")).toBeInTheDocument();
 });

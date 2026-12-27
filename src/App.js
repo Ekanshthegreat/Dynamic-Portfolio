@@ -11,6 +11,8 @@ import Mercury from "./pages/Mercury";
 import NodeAI from "./pages/NodeAI";
 import Mentral from "./pages/Mentral";
 import { lightTheme, darkTheme } from "./Theme";
+import Weighting from "./pages/Weighting";
+import StrataDB from "./pages/StrataDB";
 import pages from "./content/pages.json";
 function PageMetadata() {
   const location = useLocation();
@@ -59,6 +61,22 @@ export default function App() {
             Skip to content
           </a>
           <Routes>
+            <Route
+              path="/projects/stratadb"
+              element={
+                <DetailLayout>
+                  <StrataDB />
+                </DetailLayout>
+              }
+            />
+            <Route
+              path="/notes/backtest-weighting"
+              element={
+                <DetailLayout>
+                  <Weighting />
+                </DetailLayout>
+              }
+            />
             <Route path="/" element={<Main />} />
             <Route
               path="/research/state-validity"

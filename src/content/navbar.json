@@ -4,16 +4,16 @@
     "name": "About"
   },
   {
-    "id": "1",
-    "name": "Experience"
-  },
-  {
     "id": "research",
     "name": "Research"
   },
   {
     "id": "2",
     "name": "Projects"
+  },
+  {
+    "id": "1",
+    "name": "Experience"
   },
   {
     "id": "3",

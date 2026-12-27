@@ -13,15 +13,12 @@ export default function NodeAI() {
       </h1>
       <p className="subtitle">Robot missions, navigation and replay.</p>
       <p className="page-intro">
-        A browser fleet simulator and a separate ROS 2 Jazzy bridge for real
-        Nav2 actions. The simulator runs without an account, backend or robot
-        hardware.
+        A Python service records robot missions in PostgreSQL. A worker claims a
+        mission and sends it to a ROS 2 bridge. I also built a browser simulator
+        for testing fleet behaviour independently.
       </p>
       <div className="actions">
-        <External
-          className="button"
-          href="https://ekanshthegreat.github.io/NodeAI-rework/"
-        >
+        <External className="button" href="https://nodeai.vip/#/app">
           Open the simulator
         </External>
         <External
@@ -31,25 +28,11 @@ export default function NodeAI() {
           View source on GitHub
         </External>
       </div>
-      <div className="architecture" aria-label="NodeAI mission architecture">
-        <div>
-          <span>01 / PLAN</span>
-          <strong>Command → validated mission</strong>
-          <p>Typed subtasks · eligible robot</p>
-        </div>
-        <b aria-hidden="true">→</b>
-        <div>
-          <span>02 / EXECUTE</span>
-          <strong>Fixed-step state machine</strong>
-          <p>A* routes · bounded recovery</p>
-        </div>
-        <b aria-hidden="true">→</b>
-        <div>
-          <span>03 / INSPECT</span>
-          <strong>Recorded frames and events</strong>
-          <p>Seek · playback · JSON export</p>
-        </div>
-      </div>
+      <img
+        className="work-shot"
+        src="/previews/nodeai.jpg"
+        alt="Angled view of the simulated office patrol in Gazebo"
+      />
       <div className="article-grid">
         <aside>
           <p className="eyebrow">Project notes</p>
@@ -98,16 +81,22 @@ export default function NodeAI() {
           <section id="nodeai-checks">
             <h2>Check the state transitions.</h2>
             <p>
-              The repository has 56 TypeScript checks and 30 ROS
-              lifecycle/integration checks. Real ROS action clients and servers
-              exercise waypoint completion, later rejection and cancellation in
-              a Jazzy fixture. CI builds both paths.
+              If the worker disappears after sending a command, the robot might
+              still be moving. An expired lease marks the outcome unknown and
+              blocks new dispatches until an operator reconciles it.
             </p>
             <p>
-              The browser demo was exercised through dispatch, fault injection,
-              replacement recovery and replay. Its default 2D workspace also
-              works without WebGL.
+              I tested this by killing a worker after a WebSocket fixture
+              received the command but before it replied. A replacement saw an
+              idle robot and still held the next mission. The office patrol
+              pictured above is a separate Open-RMF simulation.
             </p>
+            <External
+              className="text-link"
+              href="https://nodeai.vip/#/recording"
+            >
+              Watch the recorded patrol
+            </External>
           </section>
           <section id="nodeai-scope">
             <h2>Current boundaries.</h2>

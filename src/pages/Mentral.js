@@ -30,25 +30,11 @@ export default function Mentral() {
           Development-host walkthrough
         </External>
       </div>
-      <div className="architecture" aria-label="Mentral explanation flow">
-        <div>
-          <span>01 / CONTEXT</span>
-          <strong>Editor text and selection</strong>
-          <p>Document events and local parsing</p>
-        </div>
-        <b aria-hidden="true">→</b>
-        <div>
-          <span>02 / ANALYSIS</span>
-          <strong>Rules and mentor prompts</strong>
-          <p>Babel metadata · selected profile</p>
-        </div>
-        <b aria-hidden="true">→</b>
-        <div>
-          <span>03 / FEEDBACK</span>
-          <strong>Diagnostics and explanations</strong>
-          <p>Editor feedback · sidebar responses</p>
-        </div>
-      </div>
+      <img
+        className="work-shot"
+        src="/previews/mentral.jpg"
+        alt="Mentral extension in VS Code"
+      />
       <div className="article-grid">
         <aside>
           <p className="eyebrow">Project notes</p>

@@ -1,0 +1,106 @@
+.project-document .weighting {
+  max-width: 790px;
+  padding-top: 120px;
+}
+.weighting h1 {
+  font-size: clamp(38px, 5vw, 56px);
+  margin: 12px 0;
+  letter-spacing: -0.04em;
+}
+.weighting h2 {
+  margin: 42px 0 12px;
+  font-size: 27px;
+}
+.weighting p:not(.eyebrow) {
+  font:
+    19px/1.72 Georgia,
+    serif;
+  margin: 0 0 18px;
+}
+.weighting p.byline {
+  font:
+    16px/1.6 Jost,
+    Arial,
+    sans-serif;
+  color: var(--document-muted);
+  margin-bottom: 28px;
+}
+.weighting figure,
+.weighting pre {
+  margin: 30px 0;
+  padding: clamp(16px, 3vw, 30px);
+  background: #679eaa10;
+  border-block: 1px solid var(--document-line);
+}
+.weighting figcaption {
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+.weighting .observations {
+  display: grid;
+  grid-template-columns: 52px 1fr 80px;
+  align-items: center;
+  margin: 10px 0;
+}
+.observations span:last-child {
+  text-align: right;
+  font: 14px monospace;
+}
+.observations div {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 3px;
+}
+.observations i {
+  height: 19px;
+  background: #288984;
+  border-radius: 2px;
+}
+.observations .loss {
+  background: #c1794a;
+}
+.weighting label {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 26px;
+}
+.weighting input {
+  width: 100%;
+  accent-color: #288984;
+  margin: 8px 0 20px;
+  cursor: pointer;
+}
+.weighting output {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  font-size: 15px;
+}
+.weighting output strong {
+  display: block;
+  font-size: clamp(19px, 3vw, 30px);
+  font-variant-numeric: tabular-nums;
+}
+.weighting button {
+  border: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 8px 0;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.weighting pre {
+  font-size: 14px;
+  line-height: 1.65;
+  overflow: auto;
+}
+@media (max-width: 600px) {
+  .project-document .weighting {
+    padding: 100px 22px 32px;
+  }
+  .weighting p:not(.eyebrow) {
+    font-size: 17px;
+  }
+}

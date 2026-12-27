@@ -73,7 +73,7 @@ const Footer = () => {
           <StyledFooterList>
             <StyledListItemLink
               sx={{ marginRight: "-0.3rem" }}
-              href="https://ca.linkedin.com/in/ekansh-chawla-80a3b2218"
+              href="https://www.linkedin.com/in/ekansh-chawla/"
               target="_blank"
             >
               <svg

@@ -1,10 +1,9 @@
 import React from "react";
-import { Container, useMediaQuery, styled, useTheme } from "@mui/material";
+import { Container, styled, useTheme } from "@mui/material";
 import avatar from "../assets/ekansh.jpg";
 import Navbar from "./Navbar";
-import SideAnchorLinks from "./SideAnchorLinks";
 import Hero from "./sections/Hero";
-import About from "./sections/About";
+import "../folio.css";
 import Experience from "./sections/Experience";
 import Projects from "./sections/Projects";
 import ResearchSection from "./sections/Research";
@@ -18,18 +17,23 @@ const MainPage = styled("main")(({ theme }) => ({
 const MainContainer = styled(Container)({ maxWidth: "1600px" });
 export default function Main() {
   const theme = useTheme();
-  const showSideAnchor = useMediaQuery(theme.breakpoints.up("lg"));
   return (
     <>
       <Navbar />
       <MainPage id="main-content" tabIndex={-1}>
-        {showSideAnchor && <SideAnchorLinks />}
         <MainContainer>
-          <Hero img={avatar} />
-          <About />
-          <Experience />
-          <ResearchSection />
-          <Projects />
+          <div
+            className="folio"
+            style={{
+              "--muted": theme.palette.textSecondary.main,
+              "--wash": theme.palette.backgroundSecondary.main + "15",
+            }}
+          >
+            <Hero img={avatar} />
+            <ResearchSection />
+            <Projects />
+            <Experience />
+          </div>
           <Hobbies />
           <Footer />
         </MainContainer>

@@ -1,10 +1,6 @@
 {
   "rewrites": [
     {
-      "source": "/research/state-validity",
-      "destination": "/research/state-validity.html"
-    },
-    {
       "source": "/research",
       "destination": "/research.html"
     },
@@ -17,8 +13,20 @@
       "destination": "/projects/nodeai.html"
     },
     {
+      "source": "/research/state-validity",
+      "destination": "/research/state-validity.html"
+    },
+    {
       "source": "/projects/mentral",
       "destination": "/projects/mentral.html"
+    },
+    {
+      "source": "/notes/backtest-weighting",
+      "destination": "/notes/backtest-weighting.html"
+    },
+    {
+      "source": "/projects/stratadb",
+      "destination": "/projects/stratadb.html"
     }
   ]
 }

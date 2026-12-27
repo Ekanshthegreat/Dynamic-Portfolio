@@ -21,7 +21,7 @@ export default function Mercury() {
       <div className="actions">
         <External
           className="button"
-          href="https://ekanshthegreat.github.io/Mercury/"
+          href="https://ekanshthegreat.github.io/Mercury/lab/"
         >
           Explore the experiment report
         </External>
@@ -32,28 +32,11 @@ export default function Mercury() {
           View source on GitHub
         </External>
       </div>
-      <div
-        className="architecture"
-        aria-label="Mercury experiment architecture"
-      >
-        <div>
-          <span>01 / MARKET</span>
-          <strong>Seeded external event tape</strong>
-          <p>State-dependent synthetic order flow</p>
-        </div>
-        <b aria-hidden="true">→</b>
-        <div>
-          <span>02 / EXECUTION</span>
-          <strong>Five isolated policy books</strong>
-          <p>Shared inputs · causal decisions</p>
-        </div>
-        <b aria-hidden="true">→</b>
-        <div>
-          <span>03 / EVIDENCE</span>
-          <strong>Fills, costs and tail statistics</strong>
-          <p>CSV · replay tapes · report</p>
-        </div>
-      </div>
+      <img
+        className="work-shot"
+        src="/previews/mercury.jpg"
+        alt="Mercury execution costs and tail risk by policy"
+      />
       <div className="article-grid">
         <aside>
           <p className="eyebrow">Project notes</p>
@@ -64,6 +47,14 @@ export default function Mercury() {
         </aside>
         <div className="prose">
           <section id="mercury-execution">
+            <h2>What happens to a new order?</h2>
+            <p>
+              The TCP gateway passes each order to a single writer. The book
+              keeps the best prices in sorted order and gives the oldest order
+              at each price priority. A separate index finds cancellations by
+              order ID. The command journal lets me replay the sequence after a
+              restart.
+            </p>
             <h2>Compare policies on the same market stream.</h2>
             <p>
               Aggressive, TWAP, participation-of-volume, passive and adaptive

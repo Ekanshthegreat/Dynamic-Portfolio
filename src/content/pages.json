@@ -1,26 +1,42 @@
 {
   "/": {
     "title": "Systems & Quantitative Computing",
-    "description": "Ekansh Chawla \u2014 software engineering, distributed systems, and quantitative computing. Experience at AWS, Visier, and Amazon."
+    "description": "Ekansh Chawla — software engineering, distributed systems, and quantitative computing. Experience at AWS, Visier, and Amazon.",
+    "image": "/previews/home.jpg"
   },
   "/research": {
     "title": "Portfolio Rebalancing Research",
-    "description": "Fewer Rebalances, Lower Costs? An independent working paper on target dynamics, transaction costs, and portfolio implementation."
+    "description": "Fewer Rebalances, Lower Costs? An independent working paper on target dynamics, transaction costs, and portfolio implementation.",
+    "image": "/previews/research.jpg"
   },
   "/projects/mercury": {
-    "title": "Mercury \u2014 Market Microstructure Engine",
-    "description": "A C++20 execution laboratory with a price-time order book, five policies, shared-tape replay and synthetic stress experiments."
+    "title": "Mercury — Market Microstructure Engine",
+    "description": "A C++20 execution laboratory with a price-time order book, five policies, shared-tape replay and synthetic stress experiments.",
+    "image": "/previews/mercury.jpg"
   },
   "/projects/nodeai": {
-    "title": "NodeAI \u2014 Robot Fleet Orchestration",
-    "description": "Robot mission simulation and ROS 2 Jazzy/Nav2 navigation, with waypoint missions, fault recovery and recorded replay."
+    "title": "NodeAI — Robot Fleet Orchestration",
+    "description": "Robot mission simulation and ROS 2 Jazzy/Nav2 navigation, with waypoint missions, fault recovery and recorded replay.",
+    "image": "/previews/nodeai.jpg"
   },
   "/research/state-validity": {
     "title": "State-Validity-Aware Inference Scheduling",
-    "description": "When Timely Answers Become Obsolete: a reproducible technical report with simulation and Apple GPU inference experiments, conditional gains and group service trade-offs."
+    "description": "When Timely Answers Become Obsolete: a reproducible technical report with simulation and Apple GPU inference experiments, conditional gains and group service trade-offs.",
+    "image": "/previews/state-validity.jpg"
   },
   "/projects/mentral": {
-    "title": "Mentral \u2014 Hack the North 2025",
-    "description": "A VS Code programming mentor with editor context, local diagnostics, provider-backed explanations and configurable mentor profiles."
+    "title": "Mentral — Hack the North 2025",
+    "description": "A VS Code programming mentor with editor context, local diagnostics, provider-backed explanations and configurable mentor profiles.",
+    "image": "/previews/mentral.jpg"
+  },
+  "/notes/backtest-weighting": {
+    "title": "What counts as one observation?",
+    "description": "An interactive note on weighting, day-level resampling and the uncertainty in historical trading research.",
+    "image": "/previews/weighting.jpg"
+  },
+  "/projects/stratadb": {
+    "title": "StrataDB — Historical storage in Rust",
+    "description": "Versioned keys, write-ahead logging and a historical replay check with DuckDB and Parquet.",
+    "image": "/previews/stratadb.jpg"
   }
 }

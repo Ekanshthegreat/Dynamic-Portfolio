@@ -3,21 +3,21 @@
     "id": "aws-2026",
     "company": "Amazon Web Services",
     "jobTitle": "Software Development Engineer Intern",
-    "years": "May \u2013 September 2026",
+    "years": "May – September 2026",
     "description": "Built CloudFormation dependency resolution with graph traversal and intrinsic-function handling. Engineered atomic resource transfers with DynamoDB transactions, SWF orchestration, and idempotent retries."
   },
   {
     "id": "visier-2026",
     "company": "Visier",
     "jobTitle": "Full-Stack Developer Intern",
-    "years": "January \u2013 April 2026",
+    "years": "January – April 2026",
     "description": "Optimized concurrent analytics pipelines with Scala, Akka Streams, and Futures. Batching and caching reduced API latency by more than 30%."
   },
   {
     "id": "0",
     "company": "Amazon",
     "jobTitle": "Software Development Engineer Intern",
-    "years": "2025 May - 2025 Sep",
+    "years": "May – September 2025",
     "description": "Built an SPI-based payment-preference plugin architecture, reducing database calls by 15%. Improved concurrent state management with a 35% contention reduction in 500-thread JMH benchmarks."
   },
   {

@@ -78,7 +78,7 @@
   padding: 12px 20px;
   border-radius: 8px;
   background: var(--document-accent);
-  color: var(--document-button-text, #0B132B);
+  color: var(--document-button-text, #0b132b);
 }
 .project-document .text-link {
   font-weight: 500;
@@ -234,4 +234,12 @@
   .project-document h1 {
     font-size: 40px;
   }
+}
+.project-document .work-shot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--document-line);
+  margin: 30px 0 48px;
+  border-radius: 6px;
 }

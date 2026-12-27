@@ -2,24 +2,36 @@
   {
     "id": "mercury",
     "title": "Mercury",
-    "description": "C++20 execution laboratory with five policies, shared market tapes, synthetic stress search and reproducible reports.",
+    "description": "Replay five execution policies against the same market events and compare fills, fees and unfilled orders.",
     "skills": [
       "C++20",
-      "Market microstructure",
-      "Monte Carlo"
+      "Market microstructure"
     ],
     "detailLink": "/projects/mercury",
-    "githubLink": "https://github.com/Ekanshthegreat/Mercury"
+    "githubLink": "https://github.com/Ekanshthegreat/Mercury",
+    "image": "/previews/mercury.jpg"
+  },
+  {
+    "id": "stratadb",
+    "title": "StrataDB",
+    "githubLink": "https://github.com/Ekanshthegreat/StrataDB",
+    "detailLink": "/projects/stratadb",
+    "description": "A versioned key-value store that reconstructs earlier prices from an append-only log.",
+    "skills": [
+      "Rust",
+      "Storage engines"
+    ],
+    "image": "/previews/stratadb.jpg"
   },
   {
     "id": "nodeai",
     "title": "NodeAI",
-    "image": "/images/nodeai-logo.svg",
-    "description": "Robot mission simulation and a ROS 2 Jazzy bridge: waypoint navigation, bounded recovery, recorded playback and browser controls.",
+    "image": "/previews/nodeai.jpg",
+    "description": "Dispatch robot missions and recover from worker failures without automatically repeating a command.",
     "skills": [
-      "TypeScript",
-      "ROS 2 / Nav2",
-      "React"
+      "Python",
+      "PostgreSQL",
+      "ROS 2"
     ],
     "detailLink": "/projects/nodeai",
     "githubLink": "https://github.com/Ekanshthegreat/NodeAI-rework"
@@ -27,14 +39,14 @@
   {
     "id": "mentral",
     "title": "Mentral",
-    "description": "Hack the North 2025 VS Code extension for code explanations, local diagnostics and configurable mentor profiles.",
+    "description": "A VS Code extension for exploring diagnostics and asking questions about selected code. Built at Hack the North.",
     "skills": [
       "TypeScript",
-      "VS Code API",
-      "Code analysis"
+      "VS Code"
     ],
     "detailLink": "/projects/mentral",
-    "githubLink": "https://github.com/Ekanshthegreat/Mentral.AI-hackTheNorth2025"
+    "githubLink": "https://github.com/Ekanshthegreat/Mentral.AI-hackTheNorth2025",
+    "image": "/previews/mentral.jpg"
   },
   {
     "id": "0",
