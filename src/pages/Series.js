@@ -10,10 +10,18 @@ export const paths = [
   "/notes/walk-forward",
   "/notes/costs",
 ];
+const researchDates = [
+  ["2026-02-18", "18 Feb 2026"],
+  ["2026-03-01", "1 Mar 2026"],
+  ["2026-08-25", "25 Aug 2026"],
+  ["2026-09-20", "20 Sep 2026"],
+];
+
 export function Stamp({ part }) {
+  const [iso, label] = researchDates[part - 1];
   return (
     <p className="eyebrow">
-      Backtest audit · {part}/4 · <time dateTime="2026-12-27">27 Dec 2026</time>
+      Backtest audit · {part}/4 · Research date: <time dateTime={iso}>{label}</time>
     </p>
   );
 }
