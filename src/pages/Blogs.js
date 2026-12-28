@@ -1,3 +1,5 @@
+import { paths, Chart, Stamp } from "./Series";
+import pages from "../content/pages.json";
 import React from "react";
 import { Link } from "react-router-dom";
 import "./blogs.css";
@@ -58,7 +60,7 @@ export default function Blogs() {
       <h1>Blogs</h1>
       <Link to="/notes/backtest-weighting" className="entry">
         <div>
-          <p className="eyebrow">Quantitative research · Python</p>
+          <Stamp part={1} />
           <h2>The backtest that knew too much</h2>
           <p>
             I cut the price history off at each decision and rebuilt 30 model
@@ -68,6 +70,17 @@ export default function Blogs() {
         </div>
         <AuditChart />
       </Link>
+      {paths.slice(1).map((url, i) => (
+        <Link key={url} to={url} className="entry">
+          <div>
+            <Stamp part={i + 2} />
+            <h2>{pages[url].title}</h2>
+            <p>{pages[url].description}</p>
+            <span>Read part {i + 2} →</span>
+          </div>
+          <Chart part={i + 2} />
+        </Link>
+      ))}
     </article>
   );
 }

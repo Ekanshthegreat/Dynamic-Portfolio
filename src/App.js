@@ -11,6 +11,7 @@ import Mercury from "./pages/Mercury";
 import NodeAI from "./pages/NodeAI";
 import Mentral from "./pages/Mentral";
 import { lightTheme, darkTheme } from "./Theme";
+import { Placebo, Walk, Costs } from "./pages/Series";
 import Blogs from "./pages/Blogs";
 import Weighting from "./pages/Weighting";
 import StrataDB from "./pages/StrataDB";
@@ -62,6 +63,30 @@ export default function App() {
             Skip to content
           </a>
           <Routes>
+            <Route
+              path="/notes/costs"
+              element={
+                <DetailLayout>
+                  <Costs />
+                </DetailLayout>
+              }
+            />
+            <Route
+              path="/notes/walk-forward"
+              element={
+                <DetailLayout>
+                  <Walk />
+                </DetailLayout>
+              }
+            />
+            <Route
+              path="/notes/placebo"
+              element={
+                <DetailLayout>
+                  <Placebo />
+                </DetailLayout>
+              }
+            />
             <Route
               path="/blogs"
               element={

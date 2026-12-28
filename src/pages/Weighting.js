@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { Stamp, Next } from "./Series";
 import { AuditChart } from "./Blogs";
 import "./weighting.css";
 
@@ -60,7 +61,7 @@ export default function Weighting() {
       <Link className="back" to="/blogs">
         ← Blogs
       </Link>
-      <p className="eyebrow">Ekansh Chawla · Quantitative research</p>
+      <Stamp part={1} />
       <h1>The backtest that knew too much</h1>
       <p>
         A model in my Python research pipeline looked convincing until I
@@ -165,6 +166,7 @@ flagged = error > tolerance`}</pre>
         intervals describe individual runs and do not account for model
         selection.
       </p>
+      <Next part={1} />
     </article>
   );
 }

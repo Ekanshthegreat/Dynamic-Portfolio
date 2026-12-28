@@ -31,6 +31,18 @@
     {
       "source": "/blogs",
       "destination": "/blogs.html"
+    },
+    {
+      "source": "/notes/placebo",
+      "destination": "/notes/placebo.html"
+    },
+    {
+      "source": "/notes/walk-forward",
+      "destination": "/notes/walk-forward.html"
+    },
+    {
+      "source": "/notes/costs",
+      "destination": "/notes/costs.html"
     }
   ]
 }

@@ -126,3 +126,18 @@ test("future observations cannot change the past-only estimate", () => {
     "3.0 · Past only 4.0",
   );
 });
+test("the audit links through all four parts and reprices the fixed sample", () => {
+  window.history.replaceState({}, "", "/blogs");
+  render(<App />);
+  fireEvent.click(screen.getByText("The backtest that knew too much"));
+  for (const heading of [
+    "Two ways to score a placebo",
+    "A 33.5 bp gap in one year",
+    "How much can a backtest pay to trade?",
+  ]) {
+    fireEvent.click(screen.getByText(heading + " →"));
+    expect(screen.getByRole("heading", { name: heading })).toBeInTheDocument();
+  }
+  fireEvent.change(screen.getByRole("slider"), { target: { value: "6.18" } });
+  expect(screen.getByText(/the net mean is/)).toHaveTextContent("0.00 bp");
+});

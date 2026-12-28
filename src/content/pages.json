@@ -43,5 +43,20 @@
     "title": "Blogs",
     "description": "Field notes on building and testing a quantitative research system.",
     "image": "/previews/blogs.jpg"
+  },
+  "/notes/placebo": {
+    "title": "Two ways to score a placebo",
+    "description": "I trained 200 models on shuffled labels. Depending on how I scored them, either zero or 31 matched the original model.",
+    "image": "/previews/placebo.jpg"
+  },
+  "/notes/walk-forward": {
+    "title": "A 33.5 bp gap in one year",
+    "description": "In 2024 a frozen model lost ground while a monthly refit gained it. The other three years tell a different story.",
+    "image": "/previews/walk-forward.jpg"
+  },
+  "/notes/costs": {
+    "title": "How much can a backtest pay to trade?",
+    "description": "A 4 bp charge consumed 65% of the historical mean. Moving the cost slider shows what survives and what a flat fee misses.",
+    "image": "/previews/costs.jpg"
   }
 }
