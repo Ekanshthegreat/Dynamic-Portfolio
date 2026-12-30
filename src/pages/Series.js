@@ -1,3 +1,12 @@
+import {
+  PermutationMath,
+  BlockMath,
+  CostMath,
+  ClusterMath,
+  TrimMath,
+  PairMath,
+  CalendarMath,
+} from "./Derivations";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import pages from "../content/pages.json";
@@ -391,6 +400,7 @@ b = y[rows].mean()`}</pre>
         time dependence, and these 200 runs don’t include all the earlier
         choices about what to test.
       </p>
+      <PermutationMath />
     </Post>
   );
 }
@@ -504,6 +514,7 @@ export function Walk() {
         uncertainty from choosing the training schedule or fitting a new set of
         models.
       </p>
+      <BlockMath />
     </Post>
   );
 }
@@ -602,6 +613,7 @@ t = net.mean() / se`}</pre>
         the ones that never filled. Then I could measure the return per attempt
         alongside the return per fill.
       </p>
+      <CostMath />
     </Post>
   );
 }
@@ -703,6 +715,7 @@ def clustered_mean(y, group):
         exposed to the same market can still move together. I wouldn’t use a
         conventional normal cutoff to settle the question here.
       </p>
+      <ClusterMath />
     </Post>
   );
 }
@@ -787,6 +800,7 @@ for group in (low, middle, high):
         explain. My next question was how easily a randomized model could
         produce one.
       </p>
+      <TrimMath />
     </Post>
   );
 }
@@ -878,6 +892,7 @@ paired = (b - a).sem()`}</pre>
         <Link to="/notes/walk-forward">retraining comparison</Link>, I kept
         consecutive dates together in blocks as well.
       </p>
+      <PairMath />
     </Post>
   );
 }
@@ -964,6 +979,7 @@ print(((hit_rate < .5) & (monthly > 0)).sum())`}</pre>
         2025 were, and it tells me very little about whether adjacent months are
         independent.
       </p>
+      <CalendarMath />
     </Post>
   );
 }

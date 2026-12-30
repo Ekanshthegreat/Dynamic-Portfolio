@@ -180,3 +180,26 @@ test("the eight notes keep their research dates without revision stamps", () => 
   fireEvent.click(screen.getByText("What if I drop the best 50 days?"));
   expect(screen.queryByText(/revised/i)).toBeNull();
 });
+
+test("every research note includes readable math and its TeX source", () => {
+  for (const slug of [
+    "backtest-weighting",
+    "tails",
+    "placebo",
+    "walk-forward",
+    "pairing",
+    "costs",
+    "months",
+    "clusters",
+  ]) {
+    window.history.replaceState({}, "", "/notes/" + slug);
+    const { container, unmount } = render(<App />);
+    const equations = container.querySelectorAll(".derivation");
+    expect(equations.length).toBeGreaterThan(0);
+    for (const equation of equations) {
+      expect(equation.querySelector("math annotation")).toHaveTextContent(/\S/);
+      expect(equation.querySelector(".katex-html")).toBeInTheDocument();
+    }
+    unmount();
+  }
+});

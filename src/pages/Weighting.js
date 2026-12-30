@@ -1,3 +1,4 @@
+import { TimingMath } from "./Derivations";
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Stamp, Next, Chart } from "./Series";
@@ -179,6 +180,7 @@ np.testing.assert_allclose(
         I’d compare the row IDs produced at the cutoff first, then compare the
         values on matching rows.
       </p>
+      <TimingMath />
       <p className="byline">
         These are retrospective ranking results. Selecting the highest score
         after a session ends can use information unavailable at order time. The
