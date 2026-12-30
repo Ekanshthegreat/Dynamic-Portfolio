@@ -9,12 +9,14 @@ export const paths = [
   "/notes/placebo",
   "/notes/walk-forward",
   "/notes/costs",
+  "/notes/clusters",
 ];
 const researchDates = [
   ["2026-02-18", "18 Feb 2026"],
   ["2026-03-01", "1 Mar 2026"],
   ["2026-08-25", "25 Aug 2026"],
   ["2026-09-20", "20 Sep 2026"],
+  ["2026-12-30", "30 Dec 2026"],
 ];
 
 export function Stamp({ part }) {
@@ -30,7 +32,7 @@ export function Next({ part }) {
   const url = paths[part] || "/blogs";
   return (
     <Link className="data-link" to={url}>
-      {part === 4 ? "All posts" : pages[url].title} →
+      {part === paths.length ? "All posts" : pages[url].title} →
     </Link>
   );
 }
@@ -44,33 +46,144 @@ const hist = [
     0, 0, 1,
   ],
 ];
-const periods = [
-  ["1 day", 8.97, -2.11, 19.87],
-  ["5 days", 8.97, -2.07, 20.08],
-  ["20 days", 8.97, -2.6, 20.58],
+const audit = [
+  ["Original", 20.28, 9.3, 31.37],
+  ["Past only", 6.18, -3.34, 15.52],
+  ["Removed", 7.93, -0.73, 17.12],
+  ["Prior session", 5.39, -3.07, 14.64],
 ];
+const annual = [
+  ["2023", -3.16],
+  ["2024", 33.57],
+  ["2025", 2.91],
+  ["2026", 2.15],
+];
+const shares = [
+  44.797, 35.62, 6.861, 6.455, 4.212, 0.599, 0.291, 0.29, 0.27, 0.242, 0.163,
+  0.089, 0.062, 0.047, 0.001, 0.001,
+];
+const accent = "var(--ink-accent)";
+
+function Comparisons({ intervals }) {
+  const x = (v) => 110 + 5.8 * v;
+  return (
+    <>
+      {[-5, 0, 10, 20, 30].map((t) => (
+        <g key={t}>
+          <line
+            x1={x(t)}
+            x2={x(t)}
+            y1="18"
+            y2="147"
+            stroke="currentColor"
+            opacity={t ? 0.12 : 0.5}
+          />
+          <text x={x(t)} y="162" textAnchor="middle">
+            {t}
+          </text>
+        </g>
+      ))}
+      <text x="357" y="162" textAnchor="end">
+        bp
+      </text>
+      {(intervals ? audit : annual).map(([name, m, l, h], i) => (
+        <g key={name} transform={"translate(0 " + (32 + i * 34) + ")"}>
+          <text y="4">{name}</text>
+          <line
+            x1={intervals ? x(l) : 110}
+            x2={intervals ? x(h) : x(m)}
+            stroke="currentColor"
+          />
+          {intervals &&
+            [l, h].map((n) => (
+              <line
+                key={n}
+                x1={x(n)}
+                x2={x(n)}
+                y1="-4"
+                y2="4"
+                stroke="currentColor"
+              />
+            ))}
+          <circle cx={x(m)} r="3.8" fill={accent} />
+          <text x="357" y="4" textAnchor="end">
+            {m.toFixed(2)}
+          </text>
+        </g>
+      ))}
+    </>
+  );
+}
+function Concentration() {
+  return (
+    <>
+      {[0, 20, 40].map((t) => (
+        <g key={t}>
+          <text x="28" textAnchor="end" y={140 - t * 2.6}>
+            {t}%
+          </text>
+          <line
+            x1="34"
+            x2="356"
+            y1={136 - t * 2.6}
+            y2={136 - t * 2.6}
+            stroke="currentColor"
+            opacity=".18"
+          />
+        </g>
+      ))}
+      {shares.map((v, i) => (
+        <g key={i}>
+          <rect
+            x={37 + i * 20}
+            y={136 - v * 2.6}
+            width="13"
+            height={v * 2.6}
+            fill={i < 2 ? accent : "currentColor"}
+            opacity={i < 2 ? 1 : 0.65}
+          />
+          <text x={43.5 + i * 20} y="150" textAnchor="middle">
+            {i + 1}
+          </text>
+        </g>
+      ))}
+      <text x="194" y="172" textAnchor="middle">
+        Instrument rank by variance contribution
+      </text>
+      <path d="M55 29H93" stroke={accent} />
+      <text x="98" y="24">
+        First two combined
+      </text>
+      <text x="98" y="48" fontWeight="bold">
+        80.4%
+      </text>
+    </>
+  );
+}
 export function Chart({ part, cost = 4 }) {
-  const x = (n) => 118 + 9 * n;
   return (
     <svg
       className="curve"
-      viewBox="0 0 360 175"
+      viewBox="0 0 360 180"
       role="img"
       aria-label={
         [
           "",
-          "",
-          "Histogram of 200 refits scored twice. Zero and 31 respectively reach the original mean.",
-          "Monthly refit minus frozen model, 8.97 bp. All three paired intervals include zero.",
-          "Net mean falls one basis point per basis point of cost.",
+          "Mean scores and 95% intervals. Only the original interval excludes zero.",
+          "Two placebo distributions with the observed mean marked at 6.18 bp.",
+          "Annual refit minus frozen score. 2024 accounts for 95% of the total gap.",
+          "Net mean crosses zero at 6.18 bp.",
+          "Two of sixteen instruments account for 80.4% of estimated variance.",
         ][part]
       }
     >
-      {part === 2 ? (
+      {(part === 1 || part === 3) && <Comparisons intervals={part === 1} />}
+      {part === 5 && <Concentration />}
+      {part === 2 && (
         <>
           {hist.map((counts, i) => (
-            <g key={i} transform={`translate(0 ${i * 77})`}>
-              <text x="12" y="13">
+            <g key={i} transform={"translate(0 " + i * 78 + ")"}>
+              <text x="5" y="14">
                 {i ? "Historical outcomes" : "Shuffled outcomes"}
               </text>
               {counts.map((v, j) => (
@@ -80,52 +193,31 @@ export function Chart({ part, cost = 4 }) {
                   width="12"
                   y={74 - v * 0.85}
                   height={v * 0.85}
-                  fill={i ? "#228980" : "#b46c3e"}
+                  fill="currentColor"
+                  opacity=".68"
                 />
               ))}
-              <path d="M12 74H350" stroke="currentColor" opacity=".3" />
+              <path d="M12 74H350" stroke="currentColor" opacity=".45" />
+              <text x="345" y="47" textAnchor="end">
+                {i ? "31" : "0"} of 200 ≥ 6.18
+              </text>
             </g>
           ))}
-          <path
-            d="M227.67 20V152"
-            stroke="currentColor"
-            strokeDasharray="3 3"
-          />
-          <text x="231" y="13">
-            Observed +6.18
+          <path d="M227.67 18V154" stroke={accent} strokeWidth="1.4" />
+          <text x="227.67" y="12" textAnchor="middle">
+            6.18 bp
           </text>
           {[-20, -10, 0, 10, 20].map((n) => (
-            <text key={n} x={187.5 + n * 6.5} y="166" textAnchor="middle">
+            <text key={n} x={187.5 + n * 6.5} y="170" textAnchor="middle">
               {n} bp
             </text>
           ))}
         </>
-      ) : part === 3 ? (
-        <>
-          {[0, 5, 10, 15, 20].map((n) => (
-            <g key={n}>
-              <path
-                d={`M${x(n)} 10v135`}
-                stroke="currentColor"
-                opacity={n ? 0.14 : 0.6}
-              />
-              <text x={x(n)} y="163" textAnchor="middle">
-                {n} bp
-              </text>
-            </g>
-          ))}
-          {periods.map(([label, m, l, h], i) => (
-            <g key={label} transform={`translate(0 ${32 + 46 * i})`}>
-              <text y="4">{label}</text>
-              <path d={`M${x(l)} 0H${x(h)}`} stroke="#228980" strokeWidth="3" />
-              <circle cx={x(m)} r="5" fill="currentColor" />
-            </g>
-          ))}
-        </>
-      ) : (
+      )}
+      {part === 4 && (
         <>
           {[0, 2, 4, 6, 8, 10].map((n) => (
-            <text key={n} x={35 + 30 * n} y="147" textAnchor="middle">
+            <text key={n} x={35 + 30 * n} y="148" textAnchor="middle">
               {n}
             </text>
           ))}
@@ -134,21 +226,32 @@ export function Chart({ part, cost = 4 }) {
               <text x="25" y={85 - n * 11} textAnchor="end">
                 {n}
               </text>
-              <path
-                d={`M35 ${81 - n * 11}h300`}
+              <line
+                x1="35"
+                x2="335"
+                y1={81 - n * 11}
+                y2={81 - n * 11}
                 stroke="currentColor"
                 opacity={n ? 0.13 : 0.55}
               />
             </g>
           ))}
-          <path d="M35 13.02L335 123.02" stroke="#228980" strokeWidth="2" />
+          <path
+            d="M35 13.02L335 123.02"
+            stroke="currentColor"
+            strokeWidth="1.4"
+          />
+          <path d="M220.4 81V134" stroke="currentColor" strokeDasharray="3 3" />
+          <text x="226" y="72">
+            Break-even 6.18
+          </text>
           <circle
             cx={35 + cost * 30}
             cy={13.02 + cost * 11}
-            r="5"
-            fill="#ce7040"
+            r="4"
+            fill={accent}
           />
-          <text x="185" y="166" textAnchor="middle">
+          <text x="185" y="170" textAnchor="middle">
             Cost per observation (bp)
           </text>
           <text x="330" y="17" textAnchor="end">
@@ -176,8 +279,9 @@ function Post({ part, children, control, cost }) {
               "",
               "",
               "Each bar counts refits in a 2 bp range",
-              "Refit minus frozen model · 95% intervals by block length",
+              "Monthly refit minus frozen model, by year",
               "Mean after a flat charge on each of 995 days",
+              "Share of the instrument-clustered variance estimate",
             ][part]
           }
         </figcaption>
@@ -186,9 +290,9 @@ function Post({ part, children, control, cost }) {
       </figure>
       {children}
       <p className="byline">
-        Revised 30 Dec 2026. These results score historical rankings after each
-        session. They do not measure executable returns. One basis point (bp)
-        equals 0.01 percentage points.
+        {part === 5 ? "30 Dec 2026." : "Revised 30 Dec 2026."} These results
+        score historical rankings after each session. They do not measure
+        executable returns. One basis point (bp) equals 0.01 percentage points.
       </p>
       <Next part={part} />
     </article>
@@ -210,10 +314,27 @@ export function Placebo() {
         recover labels I’d deliberately scrambled. The original column told me
         how well those same picks did on the days they actually occurred.
       </p>
-      <pre>{`# Same row IDs, two scorecards
-rows = selected_rows[seed]
-a = shuffled_outcomes[rows].mean()
-b = historical_outcomes[rows].mean()`}</pre>
+      <p>
+        Each fit used up to 1.2 million training rows. I clipped the training
+        targets to ±400 bp and used scikit-learn’s histogram gradient boosting
+        with at most 31 leaves per tree. I kept the outcomes unclipped for
+        scoring so the tails would count.
+      </p>
+      <pre>{`# One permutation, with fixed row positions
+rng = np.random.default_rng(10_000 + seed)
+shuffled = y.copy()
+for idx in month_groups:
+    shuffled[idx] = y[rng.permutation(idx)]
+
+# After fitting, score the same rows twice
+a = shuffled[rows].mean()
+b = y[rows].mean()`}</pre>
+      <p>
+        One detail I missed in my first description: the seed also changes the
+        training subsample. The gap between A and B is paired within a run, but
+        the spread across runs includes both sources of randomness. To isolate
+        the effect of shuffling alone, I’d hold the training indices fixed.
+      </p>
       <table>
         <thead>
           <tr>
@@ -322,16 +443,52 @@ export function Walk() {
         zero inside the interval. I’d keep the frozen model running alongside
         the refit until I have a fresh comparison.
       </p>
-      <details>
-        <summary>How to reproduce the intervals</summary>
-        <p>
-          Use the 995 daily differences in chronological order. For each block
-          length, reset NumPy’s default random generator to seed 42. Draw 10,000
-          samples of consecutive blocks with replacement, wrapping at the end.
-          Trim each sample to 995 days and take the 2.5th and 97.5th percentiles
-          of the means. This holds the trained models fixed.
-        </p>
-      </details>
+      <h2>The resampling loop</h2>
+      <p>
+        I used a circular block bootstrap. A block that starts two days before
+        the end of the series wraps to the beginning. That gives every session
+        the same chance of appearing, at the price of an artificial boundary
+        between the last and first days.
+      </p>
+      <pre>{`def interval(delta, block):
+    rng = np.random.default_rng(42)
+    n = len(delta)
+    k = (n + block - 1) // block
+    draws = np.empty(10_000)
+    for i in range(len(draws)):
+        start = rng.integers(n, size=k)
+        ix = start[:, None] + np.arange(block)
+        draws[i] = delta[ix.ravel()[:n] % n].mean()
+    return np.percentile(draws, [2.5, 97.5])`}</pre>
+      <table>
+        <thead>
+          <tr>
+            <th>Block length</th>
+            <th>2.5%</th>
+            <th>97.5%</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            [1, -2.11, 19.87],
+            [5, -2.07, 20.08],
+            [20, -2.6, 20.58],
+          ].map(([b, l, h]) => (
+            <tr key={b}>
+              <td>
+                {b} {b === 1 ? "day" : "days"}
+              </td>
+              <td>{l.toFixed(2)} bp</td>
+              <td>{h.toFixed(2)} bp</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        These intervals condition on the saved predictions. They don’t include
+        uncertainty from choosing the training schedule or fitting a new set of
+        models.
+      </p>
     </Post>
   );
 }
@@ -395,6 +552,23 @@ export function Costs() {
           ))}
         </tbody>
       </table>
+      <h2>The denominator under a flat fee</h2>
+      <p>
+        The sample standard deviation was 153.68 bp. Dividing by √995 gives a
+        standard error of 4.87 bp. A constant cost changes the numerator of the
+        daily t-statistic but leaves the denominator alone. At 4 bp I get (6.18
+        − 4) / 4.87 ≈ 0.45.
+      </p>
+      <pre>{`net = gross - cost
+wins = np.count_nonzero(net > 0)
+se = net.std(ddof=1) / np.sqrt(net.size)
+t = net.mean() / se`}</pre>
+      <p>
+        With varying costs, Var(R − C) = Var(R) + Var(C) − 2 Cov(R, C). If costs
+        spike on the worst days, that covariance is negative and the net results
+        spread out further. I’d need paired cost and return observations to
+        estimate it.
+      </p>
       <h2>What the straight line assumes</h2>
       <p>
         The slider subtracts the same amount from every day. The standard error
@@ -412,6 +586,107 @@ export function Costs() {
         The next dataset I’d want is a log of every attempted order, including
         the ones that never filled. Then I could measure the return per attempt
         alongside the return per fill.
+      </p>
+    </Post>
+  );
+}
+
+export function Clusters() {
+  return (
+    <Post part={5}>
+      <h2>Three numbers for the same mean</h2>
+      <p>
+        I went back to the saved monthly refits from{" "}
+        <Link to="/notes/walk-forward">part three</Link>. This time I used the
+        full 2017–2026 evaluation, including the years before the frozen model’s
+        test period. I didn’t train anything. I kept one score per session and
+        changed a single argument to the standard error calculation.
+      </p>
+      <p>
+        Each time, the average was 9.31 basis points above the benchmark. What
+        moved was the uncertainty around it. If two days share an instrument,
+        some of the error might repeat. If they share a month, a common market
+        shock might matter more.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Group by</th>
+            <th>Groups</th>
+            <th>SE (bp)</th>
+            <th>Mean / SE</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            ["Day", 2502, 2.68, 3.48],
+            ["Month", 120, 2.57, 3.62],
+            ["Instrument", 16, 3.61, 2.58],
+          ].map((row) => (
+            <tr key={row[0]}>
+              {row.map((v) => (
+                <td key={v}>{v}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>
+        Grouping by month actually lowered the standard error a little. Errors
+        of opposite signs can cancel within a month. With instrument groups, the
+        standard error rose by 35% relative to the daily calculation.
+      </p>
+      <h2>The line I had to change</h2>
+      <p>
+        My original helper summed the raw scores within each group, squared
+        those sums, then added them up. That measures dispersion around a
+        hypothesized mean of zero. To estimate the sampling error around the
+        fitted mean, I needed to subtract that mean <em>before</em> grouping.
+      </p>
+      <pre>{`import numpy as np
+
+def clustered_mean(y, group):
+    y = np.asarray(y, dtype=float)
+    _, g = np.unique(group, return_inverse=True)
+    u = np.bincount(g, weights=y - y.mean())
+    G = u.size
+    if G < 2:
+        raise ValueError("need two or more groups")
+    variance = G / (G - 1) * (u @ u) / y.size**2
+    return y.mean(), np.sqrt(variance)`}</pre>
+      <p>
+        That function fits an intercept only. Each element of <code>u</code> is
+        the sum of residuals in one group. The dot product squares those totals,
+        so it includes every within-group cross product. The factor G / (G − 1)
+        is a finite-group correction. Give every day its own ID and the formula
+        reduces to the sample standard deviation divided by √N.
+      </p>
+      <p>
+        Here’s an easy mistake to make with unequal group sizes. If one
+        instrument appears on 100 days, its residual sum is its raw sum minus{" "}
+        <em>100 × 9.31</em>, not its raw sum minus 9.31. On these data, changing
+        the centering moved the instrument-level ratio from 2.09 to 2.58. I’d
+        label the old calculation separately if I were testing a zero-mean null.
+      </p>
+      <h2>Where the 80.4% came from</h2>
+      <p>
+        I divided each squared residual sum by the sum of all sixteen squares.
+        The largest contributions were 44.8% and 35.6%. A large negative
+        residual sum counts just as much as a positive one of the same size.
+        Those percentages tell me where the variance estimate comes from. They
+        say nothing about which instruments were profitable.
+      </p>
+      <p>
+        As a second check, I dropped one instrument at a time and recomputed the
+        mean of the remaining days. Across sixteen runs the mean ranged from
+        6.74 to 11.87 bp. That’s a sensitivity range, not a confidence interval.
+        I didn’t retrain the model or replace any dropped observations.
+      </p>
+      <p>
+        I’d now put the group count beside any t-statistic I report. Sixteen
+        groups leave very little room for two to dominate, and instruments
+        exposed to the same market can still move together. I wouldn’t use a
+        conventional normal cutoff to settle the question here.
       </p>
     </Post>
   );

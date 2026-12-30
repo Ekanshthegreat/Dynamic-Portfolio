@@ -126,7 +126,7 @@ test("future observations cannot change the past-only estimate", () => {
     "3.0 · Past only 4.0",
   );
 });
-test("the audit links through all four parts and reprices the fixed sample", () => {
+test("the audit links through all five parts and reprices the fixed sample", () => {
   window.history.replaceState({}, "", "/blogs");
   render(<App />);
   fireEvent.click(screen.getByText("One column was reading ahead"));
@@ -140,4 +140,19 @@ test("the audit links through all four parts and reprices the fixed sample", () 
   }
   fireEvent.change(screen.getByRole("slider"), { target: { value: "6.18" } });
   expect(screen.getByText(/the net mean is/)).toHaveTextContent("0.00 bp");
+});
+
+test("the cost study leads to the clustering audit and back to the index", () => {
+  window.history.replaceState({}, "", "/notes/costs");
+  render(<App />);
+  fireEvent.click(
+    screen.getByText("What counts as an independent observation? →"),
+  );
+  expect(
+    screen.getByRole("img", { name: /Two of sixteen/ }),
+  ).toBeInTheDocument();
+  fireEvent.click(screen.getByText("All posts →"));
+  expect(screen.getAllByRole("heading", { level: 2 })[0]).toHaveTextContent(
+    "What counts as an independent observation?",
+  );
 });

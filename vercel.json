@@ -43,6 +43,10 @@
     {
       "source": "/notes/costs",
       "destination": "/notes/costs.html"
+    },
+    {
+      "source": "/notes/clusters",
+      "destination": "/notes/clusters.html"
     }
   ]
 }

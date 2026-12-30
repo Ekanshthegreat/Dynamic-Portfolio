@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { Stamp, Next } from "./Series";
-import { AuditChart } from "./Blogs";
+import { Stamp, Next, Chart } from "./Series";
+
 import "./weighting.css";
 
 function Replay() {
@@ -25,7 +25,7 @@ function Replay() {
               y={89 - v * 3}
               width="39"
               height={v * 3}
-              fill={i < 3 ? "#299b93" : "#ce7040"}
+              fill={i < 3 ? "currentColor" : "var(--ink-accent)"}
             />
             <text x={31 + 51 * i} y={85 - v * 3} textAnchor="middle">
               {v}
@@ -69,8 +69,10 @@ export default function Weighting() {
         6.18. Both runs used the same corrected benchmark.
       </p>
       <figure>
-        <figcaption>One input changed across four training runs</figcaption>
-        <AuditChart />
+        <figcaption>
+          Daily mean and 95% bootstrap interval, in basis points
+        </figcaption>
+        <Chart part={1} />
       </figure>
       <h2>A month between training and testing</h2>
       <p>
@@ -81,8 +83,8 @@ export default function Weighting() {
       <p>
         One calculation used a fixed window of prices. For early decisions the
         end of that window was still in the future. Here’s a toy version using a
-        mean. Move the orange bars. If the decision happened after the third
-        green bar, the only average available then was 4.
+        mean. Move the blue bars. If the decision happened after the third bar,
+        the only average available then was 4.
       </p>
       <Replay />
       <h2>A second bug in the benchmark</h2>
@@ -111,16 +113,32 @@ export default function Weighting() {
         to 61.6 basis points. A basis point is one hundredth of a percentage
         point.
       </p>
-      <pre>{`# Test each input before scoring the row
-past = bars[bars.time < decision]
-replayed = features(past)
-error = abs(stored_row - replayed)
-flagged = error > tolerance`}</pre>
+      <p>
+        The test I’d put in CI is prefix invariance. For the same row ID, the
+        feature vector at time <em>t</em> should be identical whether the input
+        file ends just before <em>t</em> or continues through the close. Here’s
+        the NumPy check I’d use after lining up the columns in matching units.
+      </p>
+      <pre>{`# rows sorted by timestamp, t excluded
+end = np.searchsorted(ts, t, side="left")
+past = build_features(bars[:end], row_id)
+np.testing.assert_allclose(
+    past, cached[row_id], rtol=0,
+    atol=tol_bp, equal_nan=True
+)`}</pre>
+      <p>
+        The left boundary matters when several updates share a timestamp.
+        Including even one update stamped <em>t</em> could change what the model
+        sees. The absolute tolerance keeps larger features from getting a more
+        forgiving test.
+      </p>
       <p>
         That check locates a mismatch. To measure its effect, I retrained the
         same model on the same split four times. Each run used the same
-        corrected target and evaluation procedure. The chart shows the mean
-        daily result divided by its estimated standard error.
+        corrected target and evaluation procedure. The dots show the mean and
+        the whiskers span the central 95% of 2,000 daily bootstrap draws. The
+        table reports the original zero-centered test statistics, which I
+        revisit in <Link to="/notes/clusters">part five</Link>.
       </p>
       <table>
         <thead>

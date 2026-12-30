@@ -41,7 +41,7 @@
   },
   "/blogs": {
     "title": "Blogs",
-    "description": "Field notes on building and testing a quantitative research system.",
+    "description": "Five notes on a backtest, from a timing bug to the assumptions behind its standard errors.",
     "image": "/previews/blogs.jpg"
   },
   "/notes/placebo": {
@@ -58,5 +58,10 @@
     "title": "Eleven days changed sign",
     "description": "A 4 bp charge flipped just 11 of 995 days from positive to nonpositive. It still took away 65% of the average gain.",
     "image": "/previews/costs.jpg"
+  },
+  "/notes/clusters": {
+    "title": "What counts as an independent observation?",
+    "description": "I had 2,502 daily scores and 16 instruments. Two of those instruments accounted for 80.4% of my estimated variance.",
+    "image": "/previews/clusters.jpg"
   }
 }

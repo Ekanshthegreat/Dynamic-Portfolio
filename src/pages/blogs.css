@@ -155,3 +155,43 @@
 .weighting tbody tr:hover {
   background: #679eaa12;
 }
+
+.blog-list,
+.weighting {
+  --ink-accent: #446d99;
+}
+.curve text {
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.project-document .weighting figure {
+  background: transparent;
+  padding: 18px 0;
+  border-block: 1px solid var(--document-line);
+}
+.weighting figcaption {
+  font:
+    italic 17px/1.45 Georgia,
+    serif;
+}
+.weighting .curve {
+  margin: 10px 0;
+}
+.weighting input[type="range"] {
+  accent-color: var(--ink-accent);
+}
+.weighting pre {
+  font-family: Menlo, Consolas, monospace;
+  letter-spacing: -0.02em;
+  padding: 18px 14px;
+}
+.weighting p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 540px) {
+  .weighting pre {
+    font-size: 12px;
+  }
+}
