@@ -113,7 +113,7 @@ test("the homepage points to a dedicated blog index", () => {
     "href",
     "/blogs",
   );
-  expect(screen.queryByText(/backtest that knew/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/One column was reading/)).not.toBeInTheDocument();
 });
 test("future observations cannot change the past-only estimate", () => {
   window.history.replaceState({}, "", "/notes/backtest-weighting");
@@ -129,11 +129,11 @@ test("future observations cannot change the past-only estimate", () => {
 test("the audit links through all four parts and reprices the fixed sample", () => {
   window.history.replaceState({}, "", "/blogs");
   render(<App />);
-  fireEvent.click(screen.getByText("The backtest that knew too much"));
+  fireEvent.click(screen.getByText("One column was reading ahead"));
   for (const heading of [
-    "Two ways to score a placebo",
-    "A 33.5 bp gap in one year",
-    "How much can a backtest pay to trade?",
+    "The same 200 models, scored twice",
+    "Would I retrain every month?",
+    "Eleven days changed sign",
   ]) {
     fireEvent.click(screen.getByText(heading + " →"));
     expect(screen.getByRole("heading", { name: heading })).toBeInTheDocument();

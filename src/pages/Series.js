@@ -21,7 +21,8 @@ export function Stamp({ part }) {
   const [iso, label] = researchDates[part - 1];
   return (
     <p className="eyebrow">
-      Backtest audit · {part}/4 · Research date: <time dateTime={iso}>{label}</time>
+      Backtest notes / 0{part} · Research date:{" "}
+      <time dateTime={iso}>{label}</time>
     </p>
   );
 }
@@ -44,9 +45,9 @@ const hist = [
   ],
 ];
 const periods = [
-  ["2017–24", 9.58, 3.63, 15.19],
-  ["2025–26", 8.23, -3.87, 20.72],
-  ["All years", 9.31, 4, 14.45],
+  ["1 day", 8.97, -2.11, 19.87],
+  ["5 days", 8.97, -2.07, 20.08],
+  ["20 days", 8.97, -2.6, 20.58],
 ];
 export function Chart({ part, cost = 4 }) {
   const x = (n) => 118 + 9 * n;
@@ -60,7 +61,7 @@ export function Chart({ part, cost = 4 }) {
           "",
           "",
           "Histogram of 200 refits scored twice. Zero and 31 respectively reach the original mean.",
-          "Daily means and 95% bootstrap intervals by period, in basis points.",
+          "Monthly refit minus frozen model, 8.97 bp. All three paired intervals include zero.",
           "Net mean falls one basis point per basis point of cost.",
         ][part]
       }
@@ -174,9 +175,9 @@ function Post({ part, children, control, cost }) {
             [
               "",
               "",
-              "200 refits · observations per 2 bp bin",
-              "Mean and 95% interval · daily resampling",
-              "Fixed cost sensitivity · 995 observations",
+              "Each bar counts refits in a 2 bp range",
+              "Refit minus frozen model · 95% intervals by block length",
+              "Mean after a flat charge on each of 995 days",
             ][part]
           }
         </figcaption>
@@ -185,8 +186,9 @@ function Post({ part, children, control, cost }) {
       </figure>
       {children}
       <p className="byline">
-        Ekansh Chawla · Historical diagnostics from a private Python backtest.
-        One basis point (bp) equals 0.01 percentage points.
+        Revised 30 Dec 2026. These results score historical rankings after each
+        session. They do not measure executable returns. One basis point (bp)
+        equals 0.01 percentage points.
       </p>
       <Next part={part} />
     </article>
@@ -195,25 +197,23 @@ function Post({ part, children, control, cost }) {
 export function Placebo() {
   return (
     <Post part={2}>
-      <h2>What would a model trained on noise earn?</h2>
+      <h2>The choice I had to make after fitting</h2>
       <p>
-        After repairing the input in part one, the model averaged 6.18 basis
-        points above its benchmark on 995 test days. I wanted a baseline that
-        faced the same historical opportunities and went through the same
-        selection process.
+        The corrected model averaged 6.18 basis points above the benchmark over
+        995 test days. To see how easily I could get there by chance, I shuffled
+        the outcomes within each calendar month and retrained a gradient-boosted
+        tree 200 times.
       </p>
       <p>
-        For each of 200 seeds, I shuffled outcomes within each calendar month.
-        That preserved each month’s distribution while breaking the link between
-        a row and its outcome. I refit a gradient-boosted tree model and saved
-        its choices on the test set. Then I scored those same choices twice.
+        Each run produced a list of row IDs. I could look up those IDs in either
+        of two columns. The shuffled column tested whether the pipeline could
+        recover labels I’d deliberately scrambled. The original column told me
+        how well those same picks did on the days they actually occurred.
       </p>
-      <pre>{`for seed in seeds:
-    shuffled = permute_within_month(y, seed)
-    model.fit(X_train, shuffled[train])
-    rows = select(model, X_test)
-    a = mean(shuffled[rows])
-    b = mean(y[rows])`}</pre>
+      <pre>{`# Same row IDs, two scorecards
+rows = selected_rows[seed]
+a = shuffled_outcomes[rows].mean()
+b = historical_outcomes[rows].mean()`}</pre>
       <table>
         <thead>
           <tr>
@@ -238,24 +238,22 @@ export function Placebo() {
           </tr>
         </tbody>
       </table>
-      <h2>Nearly identical centers, very different tails</h2>
+      <h2>Why the second test is harder to beat</h2>
       <p>
-        The second distribution was 2.9 times as wide by standard deviation.
-        Scoring against shuffled outcomes also scrambles which returns belong to
-        the same day. Scoring against history keeps the original market
-        conditions attached to the selected rows. That’s the comparison I’d use
-        to judge whether the model beat a randomized selection process.
+        Take a volatile Tuesday and a quiet Friday. A monthly shuffle can put
+        Tuesday’s move on a Friday row. Looking up the original outcome keeps
+        Friday’s market conditions attached to that row. The two averages
+        differed by only 0.01 bp, but the standard deviation nearly tripled.
       </p>
       <p>
-        Counting the observed run alongside the refits gives a one-sided tail
-        estimate of 32 / 201, or 15.9%. Even the best randomized refit reached
-        23.23 bp. Picking the best run out of many would have made noise look
-        impressive.
+        The best randomized run reached 23.23 bp. Had I kept only that run, it
+        would have looked much better than the model trained on real labels.
       </p>
       <p>
-        There’s a limit to that calculation. Monthly shuffling disrupts serial
-        dependence, and the exercise doesn’t replay every earlier research
-        choice. I’d treat 15.9% as a diagnostic for this one specification.
+        Counting the observed run too gives (31 + 1) / (200 + 1), about 15.9%.
+        That’s a rough upper-tail estimate for this experiment. Shuffling breaks
+        time dependence, and these 200 runs don’t include all the earlier
+        choices about what to test.
       </p>
     </Post>
   );
@@ -263,63 +261,77 @@ export function Placebo() {
 export function Walk() {
   return (
     <Post part={3}>
-      <h2>Freeze the model or keep learning?</h2>
+      <h2>One comparison per session</h2>
       <p>
-        One evaluation trained through November 2022 and kept the model fixed.
-        The other retrained each month using earlier data, leaving out the
-        immediately preceding month. Both used the repaired inputs. To compare
-        them fairly, I lined up the same calendar years.
+        I kept one model fixed after November 2022. The other retrained monthly,
+        skipping the month immediately before each test month. The original
+        reports covered different years, so I joined the saved predictions on
+        session date and kept the 995 days they shared.
+      </p>
+      <p>
+        The frozen model averaged 6.18 bp above the benchmark and the monthly
+        model averaged 15.14 bp. The mean difference was 8.97 bp before
+        rounding. The median difference was zero. The refit won on 473 days,
+        lost on 451 and picked the same row on 71.
+      </p>
+      <h2>Drop a year</h2>
+      <p>
+        The last column recomputes the average across all remaining days. Try
+        the 2024 row first.
       </p>
       <table>
         <thead>
           <tr>
             <th>Year</th>
-            <th>Frozen (bp)</th>
-            <th>Refit (bp)</th>
-            <th>Difference</th>
+            <th>Days</th>
+            <th>Gap that year</th>
+            <th>Gap without it</th>
           </tr>
         </thead>
         <tbody>
           {[
-            [2023, 21.9, 18.7],
-            [2024, -8.4, 25.1],
-            [2025, 0.5, 3.4],
-            [2026, 11, 13.2],
-          ].map(([year, a, b]) => (
+            [2023, 250, -3.16, 13.03],
+            [2024, 252, 33.57, 0.62],
+            [2025, 250, 2.91, 11.0],
+            [2026, 243, 2.15, 11.17],
+          ].map(([year, n, gap, without]) => (
             <tr key={year}>
               <td>{year}</td>
-              <td>{a.toFixed(1)}</td>
-              <td>{b.toFixed(1)}</td>
-              <td>{(b - a).toFixed(1)}</td>
+              <td>{n}</td>
+              <td>{gap.toFixed(2)} bp</td>
+              <td>{without.toFixed(2)} bp</td>
             </tr>
           ))}
         </tbody>
       </table>
       <p>
-        The gap in 2024 was 33.5 bp. Across the other three years, the equally
-        weighted average gap was just 0.63 bp. An apparent advantage for
-        retraining depends heavily on which years make it into the comparison.
-        I’d want a paired analysis of daily differences before choosing a
-        schedule.
+        In 2024 the frozen model averaged −8.44 bp while the refit averaged
+        +25.13. That one year accounts for about 95% of the cumulative
+        difference. I’d keep it in the sample. Dropping it here tells me how
+        much weight that year carries.
       </p>
-      <h2>How certain is the monthly estimate?</h2>
+      <h2>Keeping the days paired</h2>
       <p>
-        The chart follows only the monthly model. In the first 2,009 sessions it
-        averaged 9.58 bp. In the next 493 it averaged 8.23 bp. Those estimates
-        look close, yet the later 95% interval runs from −3.87 to +20.72 bp. A
-        shorter sample leaves a lot more room for error.
+        I subtracted the two scores on each date before resampling. Otherwise a
+        bad day for both models might appear in one sample and disappear from
+        the other.
       </p>
       <p>
-        Over all 2,502 sessions the daily t-statistic was 3.47. Grouping by
-        instrument dropped it to 2.09. Repeated observations on one instrument
-        can share a source of error. With only 16 instrument groups, I’d also
-        check how much the result moves when each is removed in turn.
+        With five-day blocks, the middle 95% of the resampled means ran from
+        −2.07 to +20.08 bp. Changing the block length to one or twenty days left
+        zero inside the interval. I’d keep the frozen model running alongside
+        the refit until I have a fresh comparison.
       </p>
-      <p>
-        The intervals resample individual days. They can understate uncertainty
-        if nearby days move together. A useful follow-up would resample
-        consecutive weeks and preserve the pairing between models.
-      </p>
+      <details>
+        <summary>How to reproduce the intervals</summary>
+        <p>
+          Use the 995 daily differences in chronological order. For each block
+          length, reset NumPy’s default random generator to seed 42. Draw 10,000
+          samples of consecutive blocks with replacement, wrapping at the end.
+          Trim each sample to 995 days and take the 2.5th and 97.5th percentiles
+          of the means. This holds the trained models fixed.
+        </p>
+      </details>
     </Post>
   );
 }
@@ -348,13 +360,17 @@ export function Costs() {
         </>
       }
     >
-      <h2>What the slider holds fixed</h2>
+      <h2>Counting winners missed most of the cost</h2>
       <p>
-        I went back to the frozen model from part two. It had a gross mean of
-        6.18 bp and a daily t-statistic of 1.27. Dividing one by the other gives
-        an estimated standard error of about 4.87 bp. Subtracting the same cost
-        from every observation shifts the average and leaves that standard error
-        unchanged.
+        Before costs, 501 of the frozen model’s 995 daily scores were positive.
+        At 4 bp, 490 were still positive. A day that went from +100 to +96
+        looked identical in that count. So did a day that went from −100 to
+        −104.
+      </p>
+      <p>
+        The median gross score was only +0.86 bp. The mean was +6.18 bp. That
+        difference explains how the average could stay positive while more than
+        half the days finished below zero after the charge.
       </p>
       <table>
         <thead>
@@ -379,26 +395,23 @@ export function Costs() {
           ))}
         </tbody>
       </table>
-      <h2>Break-even is an estimate too</h2>
+      <h2>What the straight line assumes</h2>
       <p>
-        At 4 bp, costs absorb roughly 65% of the gross mean. The original
-        bootstrap interval was −3.34 to +15.52 bp. Subtract 4 from each
-        resampled mean and the interval becomes −7.34 to +11.52 bp. Even if
-        costs were known exactly, the sign of the average would still be
-        uncertain.
+        The slider subtracts the same amount from every day. The standard error
+        stays put, so the whole bootstrap interval shifts down by exactly the
+        fee. At 4 bp the interval moves from [−3.34, +15.52] to [−7.34, +11.52]
+        bp.
       </p>
       <p>
-        Consider two hypothetical fills with gross outcomes of +12 and −4 bp.
-        Charge 4 bp each and the net outcomes are +8 and −8. Charge 7 on the
-        first and 1 on the second and they become +5 and −5. Both scenarios have
-        the same mean cost and net mean, but different dispersion.
+        Here’s where I’d stop using this calculation. Suppose the biggest
+        positive days also had the widest spreads. A limit order might have
+        missed those days entirely. Subtracting a larger average fee would still
+        count every one of them as filled.
       </p>
       <p>
-        A realistic follow-up would pair each decision with the quote available
-        at that instant, track whether an order could fill and retain the
-        unfilled decisions. This sensitivity curve assumes every observation
-        survives. Once a fill model changes the sample, subtracting one constant
-        can’t describe the result.
+        The next dataset I’d want is a log of every attempted order, including
+        the ones that never filled. Then I could measure the return per attempt
+        alongside the return per fill.
       </p>
     </Post>
   );

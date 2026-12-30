@@ -58,27 +58,18 @@ export default function Blogs() {
         ← Ekansh Chawla
       </Link>
       <h1>Blogs</h1>
-      <Link to="/notes/backtest-weighting" className="entry">
-        <div>
-          <Stamp part={1} />
-          <h2>The backtest that knew too much</h2>
-          <p>
-            I cut the price history off at each decision and rebuilt 30 model
-            inputs. One changed. How much of the result depended on it?
-          </p>
-          <span>Read the audit →</span>
-        </div>
-        <AuditChart />
-      </Link>
-      {paths.slice(1).map((url, i) => (
+      <p className="series-intro">
+        Four notes from a single backtest. I started with a timing bug and ended
+        up questioning how I was comparing models.
+      </p>
+      {paths.map((url, i) => (
         <Link key={url} to={url} className="entry">
           <div>
-            <Stamp part={i + 2} />
+            <Stamp part={i + 1} />
             <h2>{pages[url].title}</h2>
             <p>{pages[url].description}</p>
-            <span>Read part {i + 2} →</span>
           </div>
-          <Chart part={i + 2} />
+          {i === 0 ? <AuditChart /> : <Chart part={i + 1} />}
         </Link>
       ))}
     </article>

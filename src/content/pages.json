@@ -30,8 +30,8 @@
     "image": "/previews/mentral.jpg"
   },
   "/notes/backtest-weighting": {
-    "title": "The backtest that knew too much",
-    "description": "A point-in-time audit of 30 model inputs and four ways to test a suspect feature.",
+    "title": "One column was reading ahead",
+    "description": "I rebuilt 30 inputs with the rest of the session hidden. A single column accounted for a 14.10 bp gap in the model’s daily average.",
     "image": "/previews/weighting.jpg"
   },
   "/projects/stratadb": {
@@ -45,18 +45,18 @@
     "image": "/previews/blogs.jpg"
   },
   "/notes/placebo": {
-    "title": "Two ways to score a placebo",
-    "description": "I trained 200 models on shuffled labels. Depending on how I scored them, either zero or 31 matched the original model.",
+    "title": "The same 200 models, scored twice",
+    "description": "None of the randomized models beat 6.18 bp on shuffled data. On the original outcomes, 31 matched or beat it. The models made exactly the same choices in both tests.",
     "image": "/previews/placebo.jpg"
   },
   "/notes/walk-forward": {
-    "title": "A 33.5 bp gap in one year",
-    "description": "In 2024 a frozen model lost ground while a monthly refit gained it. The other three years tell a different story.",
+    "title": "Would I retrain every month?",
+    "description": "Across 995 sessions, retraining added 8.97 bp a day on average. Leave out 2024 and the gap shrinks to 0.62 bp.",
     "image": "/previews/walk-forward.jpg"
   },
   "/notes/costs": {
-    "title": "How much can a backtest pay to trade?",
-    "description": "A 4 bp charge consumed 65% of the historical mean. Moving the cost slider shows what survives and what a flat fee misses.",
+    "title": "Eleven days changed sign",
+    "description": "A 4 bp charge flipped just 11 of 995 days from positive to nonpositive. It still took away 65% of the average gain.",
     "image": "/previews/costs.jpg"
   }
 }

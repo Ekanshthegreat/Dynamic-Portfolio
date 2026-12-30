@@ -62,31 +62,30 @@ export default function Weighting() {
         ← Blogs
       </Link>
       <Stamp part={1} />
-      <h1>The backtest that knew too much</h1>
+      <h1>One column was reading ahead</h1>
       <p>
-        A model in my Python research pipeline looked convincing until I
-        replayed its inputs. One feature could see past the decision time.
-        Rebuilding it from earlier observations dropped the daily t-statistic
-        from 3.61 to 1.27.
+        The model averaged 20.28 basis points above its benchmark. I changed how
+        one input was calculated, trained it again on the same dates, and got
+        6.18. Both runs used the same corrected benchmark.
       </p>
       <figure>
         <figcaption>One input changed across four training runs</figcaption>
         <AuditChart />
       </figure>
-      <h2>How a clean train/test split missed it</h2>
+      <h2>A month between training and testing</h2>
       <p>
-        I trained on data through November 2022 and evaluated from January 2023
-        onward. That gap kept the training dates separate. But inside each test
-        day, a preprocessing step used a fixed block of observations. For an
-        early decision, the block extended into the future.
+        I left December 2022 out of the data. Training ended in November and
+        testing began in January. That gap was useless against a bug inside a
+        single morning.
       </p>
       <p>
-        Here’s a smaller version using a mean. Drag the slider. The first three
-        observations stay fixed, so any change in the value passed to the model
-        at that point exposes a dependency on the future.
+        One calculation used a fixed window of prices. For early decisions the
+        end of that window was still in the future. Here’s a toy version using a
+        mean. Move the orange bars. If the decision happened after the third
+        green bar, the only average available then was 4.
       </p>
       <Replay />
-      <h2>First, check the answer key</h2>
+      <h2>A second bug in the benchmark</h2>
       <p>
         Before comparing models, I rebuilt the target from raw prices. I wanted
         to know how much an asset moved relative to the market over the same
@@ -104,7 +103,7 @@ export default function Weighting() {
         within 0.00044 basis points on average. That confirmed which window the
         pipeline had used. I aligned the two windows for all four runs.
       </p>
-      <h2>Replay the inputs, then retrain</h2>
+      <h2>Rebuilding a row from scratch</h2>
       <p>
         For 616 historical rows across six sessions, the audit masked every bar
         at or after the decision before recomputing the inputs. Of 30 columns,
@@ -146,23 +145,26 @@ flagged = error > tolerance`}</pre>
           ))}
         </tbody>
       </table>
-      <h2>What I would trust</h2>
+      <h2>The rows that never made it into the table</h2>
       <p>
-        Removing the column entirely gave a higher t-statistic than repairing
-        it. That surprised me. The model could still rank candidates without the
-        input, but all three alternatives had intervals spanning zero. I retired
-        the original result as evidence for the model. This comparison alone
-        can’t establish whether the remaining effect is real.
+        Dropping the input gave a higher t-statistic than repairing it. All
+        three alternatives had intervals spanning zero. I couldn’t justify
+        keeping the original estimate.
       </p>
       <p>
-        There’s another way future data can sneak in. A filter that drops rows
-        when a later observation is missing changes who gets scored. The audit
-        held that filter fixed. My next check would rebuild the eligible set at
-        each cutoff and compare row IDs before comparing any values.
+        There’s still a hole in the test. One filter used later data to decide
+        which rows were available. Suppose a quote disappears at noon and the
+        pipeline drops that instrument’s entire morning. Every surviving value
+        could pass my check. The missing row never gets tested.
+      </p>
+      <p>
+        I’d compare the row IDs produced at the cutoff first, then compare the
+        values on matching rows.
       </p>
       <p className="byline">
-        The chart and table summarize one historical model audit from a private
-        backtesting project. The slider and pseudocode illustrate the test. The
+        Revised 30 Dec 2026. These are retrospective ranking results. Selecting
+        the highest score after a session ends can use information unavailable
+        at order time. The slider and pseudocode illustrate the test. The
         intervals describe individual runs and do not account for model
         selection.
       </p>
