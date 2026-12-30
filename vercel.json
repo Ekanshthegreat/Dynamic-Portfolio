@@ -45,6 +45,18 @@
       "destination": "/notes/costs.html"
     },
     {
+      "source": "/notes/tails",
+      "destination": "/notes/tails.html"
+    }
+    {
+      "source": "/notes/pairing",
+      "destination": "/notes/pairing.html"
+    }
+    {
+      "source": "/notes/months",
+      "destination": "/notes/months.html"
+    }
+    {
       "source": "/notes/clusters",
       "destination": "/notes/clusters.html"
     }

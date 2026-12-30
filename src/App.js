@@ -11,7 +11,15 @@ import Mercury from "./pages/Mercury";
 import NodeAI from "./pages/NodeAI";
 import Mentral from "./pages/Mentral";
 import { lightTheme, darkTheme } from "./Theme";
-import { Placebo, Walk, Costs, Clusters } from "./pages/Series";
+import {
+  Placebo,
+  Walk,
+  Costs,
+  Tails,
+  Pairing,
+  Months,
+  Clusters,
+} from "./pages/Series";
 import Blogs from "./pages/Blogs";
 import Weighting from "./pages/Weighting";
 import StrataDB from "./pages/StrataDB";
@@ -63,6 +71,30 @@ export default function App() {
             Skip to content
           </a>
           <Routes>
+            <Route
+              path="/notes/tails"
+              element={
+                <DetailLayout>
+                  <Tails />
+                </DetailLayout>
+              }
+            />
+            <Route
+              path="/notes/pairing"
+              element={
+                <DetailLayout>
+                  <Pairing />
+                </DetailLayout>
+              }
+            />
+            <Route
+              path="/notes/months"
+              element={
+                <DetailLayout>
+                  <Months />
+                </DetailLayout>
+              }
+            />
             <Route
               path="/notes/clusters"
               element={

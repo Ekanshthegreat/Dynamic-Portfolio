@@ -6,16 +6,22 @@ import "./blogs.css";
 
 export const paths = [
   "/notes/backtest-weighting",
+  "/notes/tails",
   "/notes/placebo",
   "/notes/walk-forward",
+  "/notes/pairing",
   "/notes/costs",
+  "/notes/months",
   "/notes/clusters",
 ];
 const researchDates = [
   ["2026-02-18", "18 Feb 2026"],
+  ["2026-12-30", "30 Dec 2026"],
   ["2026-03-01", "1 Mar 2026"],
   ["2026-08-25", "25 Aug 2026"],
+  ["2026-12-30", "30 Dec 2026"],
   ["2026-09-20", "20 Sep 2026"],
+  ["2026-12-30", "30 Dec 2026"],
   ["2026-12-30", "30 Dec 2026"],
 ];
 
@@ -170,16 +176,22 @@ export function Chart({ part, cost = 4 }) {
         [
           "",
           "Mean scores and 95% intervals. Only the original interval excludes zero.",
+          "Removing both tails leaves a mean of 5.79 bp.",
           "Two placebo distributions with the observed mean marked at 6.18 bp.",
           "Annual refit minus frozen score. 2024 accounts for 95% of the total gap.",
+          "Pairing reduces the estimated standard error from 6.87 to 5.57 bp.",
           "Net mean crosses zero at 6.18 bp.",
+          "30 of 48 monthly means were positive. The range was −117.57 to 109.95 bp.",
           "Two of sixteen instruments account for 80.4% of estimated variance.",
         ][part]
       }
     >
-      {(part === 1 || part === 3) && <Comparisons intervals={part === 1} />}
-      {part === 5 && <Concentration />}
-      {part === 2 && (
+      {(part === 1 || part === 4) && <Comparisons intervals={part === 1} />}
+      {part === 2 && <TailPlot />}
+      {part === 5 && <PairPlot />}
+      {part === 7 && <MonthPlot />}
+      {part === 8 && <Concentration />}
+      {part === 3 && (
         <>
           {hist.map((counts, i) => (
             <g key={i} transform={"translate(0 " + i * 78 + ")"}>
@@ -214,7 +226,7 @@ export function Chart({ part, cost = 4 }) {
           ))}
         </>
       )}
-      {part === 4 && (
+      {part === 6 && (
         <>
           {[0, 2, 4, 6, 8, 10].map((n) => (
             <text key={n} x={35 + 30 * n} y="148" textAnchor="middle">
@@ -278,9 +290,12 @@ function Post({ part, children, control, cost }) {
             [
               "",
               "",
+              "Daily mean after dropping 50 sessions from either end or both",
               "Each bar counts refits in a 2 bp range",
               "Monthly refit minus frozen model, by year",
+              "Standard error of the mean gap, in basis points",
               "Mean after a flat charge on each of 995 days",
+              "Daily mean by calendar month, in basis points",
               "Share of the instrument-clustered variance estimate",
             ][part]
           }
@@ -290,9 +305,9 @@ function Post({ part, children, control, cost }) {
       </figure>
       {children}
       <p className="byline">
-        {part === 5 ? "30 Dec 2026." : "Revised 30 Dec 2026."} These results
-        score historical rankings after each session. They do not measure
-        executable returns. One basis point (bp) equals 0.01 percentage points.
+        These results score historical rankings after each session. They do not
+        measure executable returns. One basis point (bp) equals 0.01 percentage
+        points.
       </p>
       <Next part={part} />
     </article>
@@ -300,7 +315,7 @@ function Post({ part, children, control, cost }) {
 }
 export function Placebo() {
   return (
-    <Post part={2}>
+    <Post part={3}>
       <h2>The choice I had to make after fitting</h2>
       <p>
         The corrected model averaged 6.18 basis points above the benchmark over
@@ -381,7 +396,7 @@ b = y[rows].mean()`}</pre>
 }
 export function Walk() {
   return (
-    <Post part={3}>
+    <Post part={4}>
       <h2>One comparison per session</h2>
       <p>
         I kept one model fixed after November 2022. The other retrained monthly,
@@ -496,7 +511,7 @@ export function Costs() {
   const [cost, setCost] = useState(4);
   return (
     <Post
-      part={4}
+      part={6}
       cost={cost}
       control={
         <>
@@ -593,11 +608,11 @@ t = net.mean() / se`}</pre>
 
 export function Clusters() {
   return (
-    <Post part={5}>
+    <Post part={8}>
       <h2>Three numbers for the same mean</h2>
       <p>
         I went back to the saved monthly refits from{" "}
-        <Link to="/notes/walk-forward">part three</Link>. This time I used the
+        <Link to="/notes/walk-forward">part four</Link>. This time I used the
         full 2017–2026 evaluation, including the years before the frozen model’s
         test period. I didn’t train anything. I kept one score per session and
         changed a single argument to the standard error calculation.
@@ -687,6 +702,267 @@ def clustered_mean(y, group):
         groups leave very little room for two to dominate, and instruments
         exposed to the same market can still move together. I wouldn’t use a
         conventional normal cutoff to settle the question here.
+      </p>
+    </Post>
+  );
+}
+
+function TailPlot() {
+  return (
+    <>
+      <line
+        x1="174"
+        x2="174"
+        y1="9"
+        y2="151"
+        stroke="currentColor"
+        opacity=".45"
+      />
+      {["All days", "Drop best", "Drop worst", "Drop both"].map((label, i) => {
+        const value = [6.18, -12.24, 24.23, 5.79][i];
+        return (
+          <g key={label} transform={`translate(0 ${24 + i * 36})`}>
+            <text x="2" y="4">
+              {label}
+            </text>
+            <rect
+              x={174 + Math.min(0, value) * 5}
+              width={Math.abs(value) * 5}
+              y="-6"
+              height="12"
+              fill={i === 3 ? "#476d95" : "currentColor"}
+              opacity={i === 3 ? 1 : 0.55}
+            />
+            <text x="350" textAnchor="end" y="4">
+              {value.toFixed(2)}
+            </text>
+          </g>
+        );
+      })}
+      {[-15, 0, 15].map((v) => (
+        <text key={v} x={174 + 5 * v} y="166" textAnchor="middle">
+          {v} bp
+        </text>
+      ))}
+    </>
+  );
+}
+
+export function Tails() {
+  return (
+    <Post part={2}>
+      <h2>The 50 days I kept</h2>
+      <p>
+        My first instinct was to ask if a few spectacular days had carried the
+        whole backtest. I sorted the 995 daily scores from the frozen model and
+        cut off the top 50. That left me with a negative average and a fairly
+        obvious problem. I’d kept every single terrible day.
+      </p>
+      <p>
+        For symmetry I ran the opposite test. Removing just the worst 50 pushed
+        the mean up to 24.23 bp. I could tell two completely different stories
+        about the same model depending on which end I covered up.
+      </p>
+      <pre>{`x = np.sort(daily_scores)
+k = 50
+low, middle, high = x[:k], x[k:-k], x[-k:]
+for group in (low, middle, high):
+    print(len(group), group.mean())`}</pre>
+      <h2>Where the 6.18 came from</h2>
+      <p>
+        The bottom 50 averaged −335.08 bp. The top 50 averaged +354.31. Together
+        they contributed just 0.97 bp to the full mean, calculated as 50 ×
+        (354.31 − 335.08) / 995. The other 895 sessions supplied the remaining
+        5.21 bp.
+      </p>
+      <p>
+        Why does the chart say 5.79 for the middle? I divided the same sum by
+        895 there. It took writing out the denominators for me to see why those
+        numbers should differ.
+      </p>
+      <p>
+        I’d keep both tails in the main result. I only know which days to drop
+        after I’ve seen their scores. What I learned from trimming is narrower.
+        Even with the outer tenth gone, there’s still a positive average to
+        explain. My next question was how easily a randomized model could
+        produce one.
+      </p>
+    </Post>
+  );
+}
+
+function PairPlot() {
+  const x = (r) => 44 + 350 * r;
+  const y = (r) =>
+    143 -
+    19 *
+      (Math.sqrt(4.87213 ** 2 + 4.84962 ** 2 - 2 * r * 4.87213 * 4.84962) - 3);
+  return (
+    <>
+      {[3, 5, 7].map((v) => (
+        <g key={v}>
+          <text x="23" y={147 - (v - 3) * 19}>
+            {v}
+          </text>
+          <path
+            d={`M40 ${143 - (v - 3) * 19}h296`}
+            stroke="currentColor"
+            opacity=".18"
+          />
+        </g>
+      ))}
+      <polyline
+        points={Array.from(
+          { length: 81 },
+          (_, i) => x(i / 100) + "," + y(i / 100),
+        ).join(" ")}
+        fill="none"
+        stroke="#476d95"
+        strokeWidth="2"
+      />
+      {[0, 0.34346, 0.8].map((r, i) => (
+        <g key={r}>
+          <circle cx={x(r)} cy={y(r)} r="3.5" fill="#476d95" />
+          <text textAnchor={i === 2 ? "end" : "start"} x={x(r)} y={y(r) - 12}>
+            {["Independent · 6.87", "Observed · 5.57", ""][i]}
+          </text>
+          <text x={x(r)} y="158" textAnchor="middle">
+            {r.toFixed(2)}
+          </text>
+        </g>
+      ))}
+      <text x="180" y="177" textAnchor="middle">
+        Assumed correlation between daily scores
+      </text>
+    </>
+  );
+}
+
+export function Pairing() {
+  return (
+    <Post part={5}>
+      <h2>One date, two scores</h2>
+      <p>
+        Suppose the frozen model scores −90 bp on Tuesday and the refit scores
+        −85. On Wednesday they score +70 and +75. I’d be nervous about
+        predicting either level. I know the refit’s advantage in this little
+        example exactly. It’s five on both days.
+      </p>
+      <p>
+        That’s the intuition behind a paired comparison. On the 995 dates the
+        models shared, their scores had a correlation of 0.343. Some of the
+        variation disappears when I subtract one score from the other.
+      </p>
+      <pre>{`# Both Series have a unique session date as index.
+a, b = frozen.align(refit, join="inner")
+assert a.index.is_unique and len(a) == 995
+assert a.notna().all() and b.notna().all()
+
+independent = np.hypot(a.sem(), b.sem())
+paired = (b - a).sem()`}</pre>
+      <h2>The term I’d lose by shuffling one column</h2>
+      <p>
+        The two standard errors were 4.87 and 4.85 bp. Treating the models as
+        independent gives √(4.87² + 4.85²), about 6.87 bp. Inside that square
+        root I can subtract twice the correlation times the two standard errors.
+        Using the unrounded inputs gives 5.57 bp.
+      </p>
+      <p>
+        The curve holds the two individual standard errors fixed. Only the point
+        at 0.343 comes from my observed correlation. If the models moved in
+        opposite directions, pairing could actually increase the standard error.
+      </p>
+      <p>
+        There’s a second assumption hiding in that last line of Python. It
+        treats Tuesday and Wednesday as independent. For the interval in the{" "}
+        <Link to="/notes/walk-forward">retraining comparison</Link>, I kept
+        consecutive dates together in blocks as well.
+      </p>
+    </Post>
+  );
+}
+
+const monthlyMeans = [
+  3, 62.7, -47.11, -35.54, 19.4, 57.18, 46.15, 81.27, -6.36, 23.45, 52.11, 3.61,
+  30.04, 21.55, -117.57, 26.39, 3.35, -34.71, 16.64, -10.68, -22.06, -6.32,
+  -31.49, 12.02, -24.14, 109.95, -58.93, 23.92, 10.51, 10.45, -6, 14.08, -21.14,
+  -42.65, -30.88, 30.49, -40.07, 42.56, 20.29, -10.2, 22.59, -37.38, 51.38,
+  17.49, 8.23, 11.5, 28.27, 20.47,
+];
+function MonthPlot() {
+  return (
+    <>
+      {[-100, 0, 100].map((v) => (
+        <g key={v}>
+          <text x="29" textAnchor="end" y={86 - v * 0.57}>
+            {v}
+          </text>
+          <path
+            d={`M34 ${82 - v * 0.57}h320`}
+            stroke="currentColor"
+            opacity={v === 0 ? 0.6 : 0.15}
+          />
+        </g>
+      ))}
+      {monthlyMeans.map((v, i) => (
+        <rect
+          key={i}
+          x={36 + i * 6.6}
+          width="5"
+          y={82 - Math.max(0, v) * 0.57}
+          height={Math.abs(v) * 0.57}
+          fill={v > 0 ? "#476d95" : "currentColor"}
+          opacity={v > 0 ? 1 : 0.58}
+        />
+      ))}
+      {[2023, 2024, 2025, 2026].map((v, i) => (
+        <text key={v} x={74 + i * 79.2} y="170" textAnchor="middle">
+          {v}
+        </text>
+      ))}
+    </>
+  );
+}
+
+export function Months() {
+  return (
+    <Post part={7}>
+      <h2>January was enough to see it</h2>
+      <p>
+        I went back to January 2023, the first month in the frozen model’s
+        sample. Just eight of twenty sessions finished above the benchmark. Add
+        up the scores, though, and the month came out about 60 bp ahead, or 3 bp
+        per day.
+      </p>
+      <p>
+        Counting signs throws away size. A positive month can have a minority of
+        positive days. That happened five times here. I wanted the exact count
+        because it’s easy to look at a blue bar and picture a run of good days.
+      </p>
+      <pre>{`# One gross score per session, indexed by date
+groups = scores.groupby(scores.index.to_period("M"))
+monthly = groups.mean()
+hit_rate = groups.apply(lambda x: (x > 0).mean())
+print(((hit_rate < .5) & (monthly > 0)).sum())`}</pre>
+      <h2>What gets one vote?</h2>
+      <p>
+        Give each day a vote and 50.4% are positive. Give each calendar month a
+        vote and it’s 62.5%. I used the gross scores here so you can compare the
+        counts directly with the opening paragraph of the{" "}
+        <Link to="/notes/costs">cost study</Link>.
+      </p>
+      <p>
+        Changing the weights barely moved the average score. The simple average
+        of the 48 bars was 6.20 bp. Weight each bar by its session count and I
+        get the original 6.18 back. Each bar is an average daily score, not a
+        compounded monthly return.
+      </p>
+      <p>
+        The last bar only covers 14 sessions through December 18. Drop it and I
+        get 29 positive months out of 47. I’d report the count alongside the
+        chart. A single percentage hides how different March 2024 and February
+        2025 were, and it tells me very little about whether adjacent months are
+        independent.
       </p>
     </Post>
   );

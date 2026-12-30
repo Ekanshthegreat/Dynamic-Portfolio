@@ -138,7 +138,7 @@ np.testing.assert_allclose(
         corrected target and evaluation procedure. The dots show the mean and
         the whiskers span the central 95% of 2,000 daily bootstrap draws. The
         table reports the original zero-centered test statistics, which I
-        revisit in <Link to="/notes/clusters">part five</Link>.
+        revisit in <Link to="/notes/clusters">part eight</Link>.
       </p>
       <table>
         <thead>
@@ -180,11 +180,10 @@ np.testing.assert_allclose(
         values on matching rows.
       </p>
       <p className="byline">
-        Revised 30 Dec 2026. These are retrospective ranking results. Selecting
-        the highest score after a session ends can use information unavailable
-        at order time. The slider and pseudocode illustrate the test. The
-        intervals describe individual runs and do not account for model
-        selection.
+        These are retrospective ranking results. Selecting the highest score
+        after a session ends can use information unavailable at order time. The
+        slider and pseudocode illustrate the test. The intervals describe
+        individual runs and do not account for model selection.
       </p>
       <Next part={1} />
     </article>

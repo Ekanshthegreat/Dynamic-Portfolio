@@ -23,6 +23,9 @@ require.extensions[".js"] = (module, filename) => {
   module._compile(result.code, filename);
 };
 const articlePages = {
+  "/notes/tails": require("../src/pages/Series").Tails,
+  "/notes/pairing": require("../src/pages/Series").Pairing,
+  "/notes/months": require("../src/pages/Series").Months,
   "/notes/clusters": require("../src/pages/Series").Clusters,
   "/notes/costs": require("../src/pages/Series").Costs,
   "/notes/walk-forward": require("../src/pages/Series").Walk,

@@ -126,13 +126,15 @@ test("future observations cannot change the past-only estimate", () => {
     "3.0 · Past only 4.0",
   );
 });
-test("the audit links through all five parts and reprices the fixed sample", () => {
+test("the audit links through the first six parts and reprices the fixed sample", () => {
   window.history.replaceState({}, "", "/blogs");
   render(<App />);
   fireEvent.click(screen.getByText("One column was reading ahead"));
   for (const heading of [
+    "What if I drop the best 50 days?",
     "The same 200 models, scored twice",
     "Would I retrain every month?",
+    "Why I kept the dates attached",
     "Eleven days changed sign",
   ]) {
     fireEvent.click(screen.getByText(heading + " →"));
@@ -145,6 +147,7 @@ test("the audit links through all five parts and reprices the fixed sample", () 
 test("the cost study leads to the clustering audit and back to the index", () => {
   window.history.replaceState({}, "", "/notes/costs");
   render(<App />);
+  fireEvent.click(screen.getByText("How often was I ahead? →"));
   fireEvent.click(
     screen.getByText("What counts as an independent observation? →"),
   );
@@ -155,4 +158,25 @@ test("the cost study leads to the clustering audit and back to the index", () =>
   expect(screen.getAllByRole("heading", { level: 2 })[0]).toHaveTextContent(
     "What counts as an independent observation?",
   );
+});
+
+test("the eight notes keep their research dates without revision stamps", () => {
+  window.history.replaceState({}, "", "/blogs");
+  const { container } = render(<App />);
+  const dates = Array.from(
+    container.querySelectorAll(".entry time"),
+    (t) => t.dateTime,
+  );
+  expect(dates.reverse()).toEqual([
+    "2026-02-18",
+    "2026-12-30",
+    "2026-03-01",
+    "2026-08-25",
+    "2026-12-30",
+    "2026-09-20",
+    "2026-12-30",
+    "2026-12-30",
+  ]);
+  fireEvent.click(screen.getByText("What if I drop the best 50 days?"));
+  expect(screen.queryByText(/revised/i)).toBeNull();
 });

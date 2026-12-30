@@ -12,7 +12,7 @@ export default function Blogs() {
       </Link>
       <h1>Blogs</h1>
       <p className="series-intro">
-        Five notes from a single backtest. I started with a timing bug and ended
+        Eight notes from a single backtest. I started with a timing bug and ended
         up questioning how I was comparing models.
       </p>
       {paths

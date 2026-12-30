@@ -41,7 +41,7 @@
   },
   "/blogs": {
     "title": "Blogs",
-    "description": "Five notes on a backtest, from a timing bug to the assumptions behind its standard errors.",
+    "description": "Eight notes on a backtest, from a timing bug to the assumptions behind its standard errors.",
     "image": "/previews/blogs.jpg"
   },
   "/notes/placebo": {
@@ -58,6 +58,21 @@
     "title": "Eleven days changed sign",
     "description": "A 4 bp charge flipped just 11 of 995 days from positive to nonpositive. It still took away 65% of the average gain.",
     "image": "/previews/costs.jpg"
+  },
+  "/notes/tails": {
+    "title": "What if I drop the best 50 days?",
+    "description": "The average fell from 6.18 to −12.24 bp. Then I tried the same thing at the other end of the distribution.",
+    "image": "/previews/tails.jpg"
+  },
+  "/notes/pairing": {
+    "title": "Why I kept the dates attached",
+    "description": "I got two standard errors for the same 8.97 bp gap. The difference came down to whether I kept track of which scores happened on the same day.",
+    "image": "/previews/pairing.jpg"
+  },
+  "/notes/months": {
+    "title": "How often was I ahead?",
+    "description": "I counted 501 positive days out of 995, then 30 positive months out of 48. I wanted to know how much the calendar was doing for me.",
+    "image": "/previews/months.jpg"
   },
   "/notes/clusters": {
     "title": "What counts as an independent observation?",
